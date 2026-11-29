@@ -31,8 +31,9 @@ Dùng đúng các mã này ở notebook, kết quả và tài liệu, không t�
 3. Notebook: `NN_<phương pháp hoặc việc>[_<bộ biến>].ipynb`, `NN` là số bước: 02 chuẩn bị dữ liệu, 03 EDA, 04 mô hình, 05 đánh giá.
 4. Đặt tên theo nội dung, không theo người, mã task hay `final`, `v2`, `new`. Ngoại lệ: `v20`…`v25` là mã lần chạy của Khoa (`reports/module1_experiment_report.md` dẫn theo mã này).
 5. Ngày trong tên: `YYYY-MM-DD`.
-6. Giữ nguyên tên: `AGENTS.md`, `CLAUDE.md`, `README.md`, `SOURCES.csv`, mọi thứ trong `docs/notes/`, tài liệu tải về trong `docs/references/`, file kết quả bên trong `reports/<phương pháp>/` và `reports/{eda,benchmark}/` (để đối chiếu với nhóm).
-7. Bản `.md` chuyển từ file gốc lấy đúng tên file gốc.
+6. Chương báo cáo trong `docs/notes/reports/`: `NN-<tên>.md`, số hai chữ số theo thứ tự trong Word; `README.md` không đánh số nên nằm cuối.
+7. Giữ nguyên tên: `AGENTS.md`, `CLAUDE.md`, `README.md`, `SOURCES.csv`, file người dùng để trong `docs/notes/`, tài liệu tải về trong `docs/references/`, file kết quả bên trong `reports/<phương pháp>/` và `reports/{eda,benchmark}/` (để đối chiếu với nhóm).
+8. Bản `.md` chuyển từ file gốc lấy đúng tên file gốc.
 
 ## 4. Chép từ repo nhóm
 - Chép nguyên byte, chỉ đổi tên. Mỗi file một dòng trong `reports/SOURCES.csv`: file, nguồn, commit, SHA-256, có sửa gì không.
@@ -43,4 +44,4 @@ Dùng đúng các mã này ở notebook, kết quả và tài liệu, không t�
 ## 5. Notebook và kết quả
 - Notebook của Huy chạy trên Kaggle và trên máy; trên máy thì chạy từ thư mục của notebook.
 - Notebook của bạn khác dùng đường dẫn Kaggle hoặc Colab; đọc output có sẵn, không chạy lại ở đây.
-- Biểu đồ của thực nghiệm ở `reports/`; ảnh chèn Word chép sang `docs/report/assets/`.
+- Biểu đồ của thực nghiệm ở `reports/`; ảnh chèn Word chép sang `docs/notes/reports/assets/` khi người dùng bảo.

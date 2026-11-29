@@ -11,6 +11,7 @@ Chỉ ghi quyết định **chung**. Quyết định của một phương pháp 
 | 2026-11-29 | Notebook bạn khác chép nguyên byte, chỉ đổi tên; riêng notebook Huy và kiểm thử sửa đường dẫn | Số liệu chắc chắn khớp bản nhóm | Tách code ra `src/`; sửa đường dẫn mọi notebook |
 | 2026-11-29 | Lấy thêm bảng tổng hợp V20–V25 trong `old-notebooks/results` của Khoa | Notebook chính thức 02, 04, 05 không có output; số SA-LSTM chỉ ở đó | Bỏ hết `old-notebooks` |
 | 2026-11-29 | Git chỉ ở máy, không remote | Quay lại được khi sắp xếp sai | Repo GitHub riêng; không git |
+| 2026-11-29 | Đẩy toàn bộ, kể cả lịch sử và `docs/notes/`, lên repo GitHub riêng tư `JohnnyPhan1712/copper-price-analysis` (thay "không remote") | Người dùng chốt, để thêm thành viên nhóm | Bỏ `docs/notes/`, `docs/references/` và đẩy một commit sạch |
 
 ## Dữ liệu và giao thức
 | Ngày | Quyết định | Lý do | Đã loại |
@@ -28,6 +29,7 @@ Chỉ ghi quyết định **chung**. Quyết định của một phương pháp 
 | 2026-11-29 | Agent tự ghi bộ nhớ rồi báo; hỏi trước khi sửa quy tắc, cấu trúc, báo cáo Word, `notes/` (thay quy tắc hỏi mọi thay đổi) | Đỡ duyệt lẻ | Tự chủ hoàn toàn; hỏi mọi thay đổi |
 | 2026-11-29 | Tài liệu lỗi thời thì xóa; `docs/notes/archived/` chỉ giữ tư liệu còn đúng (thay quy tắc "không xóa") | Đã có git | Chuyển hết vào archived |
 | 2026-11-29 | Hỏi người dùng từng câu, kèm đề xuất và lựa chọn | Người dùng muốn trả lời nhanh | Gửi nhiều câu hỏi một lúc |
+| 2026-11-29 | Báo cáo chuyển vào `docs/notes/reports/`, chương đánh số `01-`…`07-`, README ở cuối; agent chỉ đọc, ghi khi người dùng đề cập (thay việc tự cập nhật .md theo tiến độ) | Người dùng chốt, giống Kairo | Để ở `docs/` và agent tự cập nhật |
 
 ## Sửa lỗi agent
 | Ngày | Sai | Đúng |
