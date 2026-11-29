@@ -1,0 +1,2 @@
+Mo hinh,AUC,Nguong,Accuracy,Precision,Recall,F1,Train,Test
+Logistic Regression (baseline),0.8326,0.35,0.764,0.614,0.777,0.686,2024-11-19 -> 2025-09-21,2025-09-22 -> 2026-09-21
