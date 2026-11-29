@@ -18,6 +18,7 @@ Template đã định sẵn phông, cỡ chữ, bảng, bìa, ảnh mờ, chú t
 5. Tạo `chapter-1.md` … `chapter-n.md`, `references.md` khớp khung đó.
 
 ## Viết nội dung .md
+- Mọi con số lấy từ file trong `reports/`; ghi nguồn ngay dưới bảng bằng `<!-- nguồn: reports/... -->`. Tóm tắt từng phương pháp ở `docs/methods/`.
 - Chỉ nội dung, không định dạng trình bày (phông, cỡ chữ do Word lo).
 - Heading `#`/`##`/`###` khớp đúng đề mục trong Word.
 - Ảnh: `![Hình 1.1: chú thích](assets/image-name.png)` — file phải có trong `docs/report/assets/`; thiếu thì hỏi.
@@ -25,6 +26,8 @@ Template đã định sẵn phông, cỡ chữ, bảng, bìa, ảnh mờ, chú t
 - Trích dẫn `[1]`, `[2]`… khớp thứ tự trong `references.md`.
 
 ## Cập nhật .docx (chỉ khi người dùng yêu cầu)
+Commit git trước khi sửa Word để quay lại được.
+
 Word chỉ giữ khung sườn tới khi người dùng bảo cập nhật. Khi đó:
 1. Đổ nội dung từ các .md vào đúng đề mục, dùng style của template (Normal, Caption, style bảng).
 2. Chèn ảnh từ `docs/report/assets/` kèm chú thích theo cách template quy định.

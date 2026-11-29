@@ -1,31 +1,42 @@
-# Quy tắc cho agent
+# Copper Price Analysis — bản của Huy
 
-Dùng chung cho Claude Code và Antigravity. Đường dẫn tính từ gốc dự án.
+> Đồ án IS403 (lớp IS403.R11, nhóm 15): dự báo giá đồng. Thư mục này là bản tổng hợp sạch của cả nhóm, dùng để viết báo cáo và slide.
+> File này là nguồn quy tắc duy nhất cho mọi agent (Claude Code nạp qua `CLAUDE.md`, Antigravity đọc trực tiếp). Đường dẫn tính từ gốc dự án.
 
-## Nguyên tắc chung
-- Trước khi sửa file bộ nhớ/tài liệu: liệt kê thay đổi dự kiến, chỉ sửa khi người dùng đồng ý.
-- Gặp chỗ mâu thuẫn hay thiếu thông tin: hỏi, không tự quyết.
+## Vai trò
+- Người dùng: Huy, thành viên nhóm, làm phần Hybrid ARIMA–GRU (PP5); chưa rành môn nên cần giải thích ngắn bằng lời thường.
+- Agent: làm phân tích, tài liệu, báo cáo; phát hiện số liệu hay giao thức lệch thì báo ngay.
 
-## Đầu mỗi phiên
-Đọc `docs/in-progress.md`, `docs/decision.md`, `docs/project-is403.md`. Có làm task thực nghiệm/báo cáo thì kiểm tra repo nhóm theo `docs/rules/group-repo.md`.
+## Quy tắc cố định
+- Viết tiếng Việt; tên file và thư mục theo `docs/conventions.md`.
+- Repo nhóm `D:\Workspace\Projects\cooper_price_prediction_project` chỉ đọc, không commit, pull hay push. Cách đọc: `docs/group-repo.md`.
+- Không sửa code hay output notebook của bạn khác. Bản chép ở đây phải khớp `reports/SOURCES.csv`.
+- Mọi con số trong báo cáo, slide, `docs/methods/` phải dẫn được về một file trong `reports/`. Không có file thì ghi `[chưa có]`, không đoán.
+- Nguồn tin khi mâu thuẫn: tài liệu của Khoa, rồi `reports/benchmark/`, rồi bài từng người; lệch nhau thì báo người dùng, không tự chọn.
+- Tự ghi rồi báo tóm tắt: `docs/progress.md`, `docs/decision.md`, `docs/methods/`, `docs/plans/`, nội dung `.md` trong `docs/report/`.
+- Hỏi trước khi sửa: `AGENTS.md`, `docs/conventions.md`, `docs/group-repo.md`, cấu trúc thư mục, file Word và đề mục báo cáo, `docs/notes/`.
+- Git chỉ ở máy, không remote. Kế hoạch đã duyệt thì tự kiểm rồi commit; việc khác hỏi trước khi commit.
+- Chỗ thiếu thông tin: hỏi từng câu, kèm đề xuất và lựa chọn.
 
-## Khi nào cập nhật bộ nhớ
-- Người dùng sửa agent → thêm mục loại sửa-lỗi vào `docs/decision.md`.
-- Người dùng ra quyết định → thêm mục loại quyết-định vào `docs/decision.md`.
-- Xong một việc → bỏ khỏi `docs/in-progress.md`; ghi vào `decision.md` nếu đáng nhớ.
-- Người dùng phải nhắc một điều lần thứ hai → đề xuất một dòng thêm vào file này, chỉ thêm khi đồng ý.
-Kiểm tra trùng trong `decision.md` trước khi thêm mục mới.
+## Agent phụ (Claude Code, được tự gọi không cần hỏi; agent ECC)
+- Phiên chính giữ phần suy nghĩ: hỏi, đề xuất, lập kế hoạch, duyệt kết quả. Việc vài lần gọi công cụ thì tự làm.
+- `Explore`: tìm trong repo nhóm hoặc nhiều file. `planner`: việc lớn (không sửa file).
+- `mle-reviewer`: sau khi sửa code thực nghiệm (rò rỉ dữ liệu, giao thức). `python-reviewer`: sau khi viết script Python.
+- `agent-evaluator`: sau khi viết hoặc sửa slide, báo cáo có số; so từng con số với CSV nguồn.
 
-`docs/notes/` là kho của người dùng: chỉ đọc khi người dùng nhắc tên file/chủ đề, chỉ ghi khi được bảo (đường dẫn trong `in-progress.md`, `decision.md` không tính là nhắc).
+## Mục lục (chỉ đọc khi cần)
+- Việc đang làm, tồn đọng, mốc commit repo nhóm: `docs/progress.md`
+- Phương pháp, giao thức, kết quả (đọc file của phương pháp sắp làm): `docs/methods/README.md`
+- Cấu trúc, đặt tên, notebook, dữ liệu: `docs/conventions.md`
+- Quyết định chung, sửa lỗi agent: `docs/decision.md`
+- Thông tin môn, nhóm, khung báo cáo, link slide: `docs/project-is403.md`
+- Việc lớn: `docs/plans/README.md` · Báo cáo Word: `docs/report/README.md` · Repo nhóm: `docs/group-repo.md`
+- Bài báo gốc, bài giảng, đồ án mẫu: `docs/references/`
+- `docs/notes/`: kho của người dùng; chỉ đọc khi được nhắc tên hoặc chủ đề (đường dẫn trong file khác không tính), chỉ ghi khi được bảo
 
-## Giữ file này gọn
-Mỗi khi thêm gì vào file này, nếu file dài quá 50 dòng thì đề nghị người dùng rút gọn trước, và chỉ rút gọn khi người dùng đồng ý. Cách rút gọn: `docs/rules/condense-agents.md`.
-
-## Làm việc cụ thể — đọc file tương ứng
-- Dọn bộ nhớ (gộp, đánh dấu cũ, chuyển việc xong): `docs/rules/memory-cleanup.md`
-- Người dùng tự thêm gì vào `docs/` / cập nhật tài liệu cho đồng bộ: `docs/rules/docs-sync.md`
-- Vừa cài skill mới (kể cả qua find-skills): `docs/rules/skills.md`
-- Viết báo cáo, sửa template Word, cập nhật .docx: `docs/rules/report.md`
-- Tạo hoặc đổi tên file/thư mục: `docs/rules/naming.md`
-- Task mới / làm rõ task: `docs/tasks/README.md` — chỉ thực hiện task `ready`
-- Đọc/so với repo nhóm, chép bài vào `huy task/`: `docs/rules/group-repo.md`
+## Cách vận hành bộ nhớ
+- Đầu phiên: đọc file này, rồi `docs/progress.md`.
+- Cuối phiên hoặc khi người dùng báo dừng: cập nhật `docs/progress.md` và kế hoạch đang làm, ghi quyết định mới vào file phương pháp hoặc `docs/decision.md`, rồi tóm tắt bàn giao.
+- Người dùng sửa agent: thêm dòng vào bảng Sửa lỗi agent trong `docs/decision.md`. Nhắc lại lần thứ hai: đề xuất một dòng thêm vào file này.
+- Dọn bộ nhớ: lập danh sách gộp, xóa, link hỏng rồi chờ đồng ý. Tài liệu lỗi thời thì xóa hẳn (git còn lịch sử).
+- File lạ người dùng thêm vào `docs/`: hỏi mục đích, không tự xóa hay di chuyển. Giữ file này dưới 50 dòng.

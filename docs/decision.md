@@ -1,40 +1,34 @@
-# Quyết định và sửa lỗi
+# Quyết định chung đã chốt
 
-Agent đọc file này đầu mỗi phiên. Mỗi mục: tiêu đề, loại (quyết-định | sửa-lỗi), ngày, trạng thái, nội dung, **Lý do**, **Áp dụng khi**. Mục mới thêm cuối file; mục sai thì đổi trạng thái thành `đã cũ (lý do, ngày)`, không xoá.
+Chỉ ghi quyết định **chung**. Quyết định của một phương pháp ghi ở mục "Quyết định" của file trong `docs/methods/`. Chỉ thêm khi đã chốt; bị thay thế thì xóa dòng cũ, dòng mới ghi "thay quyết định ngày X" (git còn bản cũ).
 
-## Repo nhóm chỉ đọc, trừ `huy task/`
-- Loại: quyết-định · Ngày: 2026-11-14 (cập nhật 2026-11-20) · Trạng thái: còn đúng
+## Quy trình và phạm vi
+| Ngày | Quyết định | Lý do | Đã loại |
+|---|---|---|---|
+| 2026-11-14 (sửa 2026-11-20) | Repo nhóm chỉ đọc, trừ `huy task/` khi Huy yêu cầu; agent không commit, push | Không đụng phần của bạn khác | Sửa thẳng trong repo nhóm |
+| 2026-11-29 | Tổng hợp source cả nhóm ở thư mục này, repo nhóm giữ nguyên; chỉ lấy bản chính thức, bảng và hình tổng hợp (`conventions.md` mục 4) | Nhóm đã làm xong, cần bản sạch để viết báo cáo, slide | Chép đủ 1,9 GB; chỉ lấy phần Huy |
+| 2026-11-29 | Notebook theo bước CRISP-DM, bước mô hình chia theo phương pháp; kết quả cùng tên phương pháp | Nhìn tên biết nội dung, không phụ thuộc người làm | Chia theo người; theo loại file |
+| 2026-11-29 | Notebook bạn khác chép nguyên byte, chỉ đổi tên; riêng notebook Huy và kiểm thử sửa đường dẫn | Số liệu chắc chắn khớp bản nhóm | Tách code ra `src/`; sửa đường dẫn mọi notebook |
+| 2026-11-29 | Lấy thêm bảng tổng hợp V20–V25 trong `old-notebooks/results` của Khoa | Notebook chính thức 02, 04, 05 không có output; số SA-LSTM chỉ ở đó | Bỏ hết `old-notebooks` |
+| 2026-11-29 | Git chỉ ở máy, không remote | Quay lại được khi sắp xếp sai | Repo GitHub riêng; không git |
 
-`D:\Workspace\Projects\cooper_price_prediction_project` là repo nhóm nộp chung (clone): chỉ đọc. Ngoại lệ: thư mục `huy task/` là phần nộp của Huy, agent được tạo/sửa file trong đó khi Huy yêu cầu; không commit/push, Huy tự push. Mọi file khác tạo trong dự án này. Khi nào tự đọc repo nhóm: `docs/rules/group-repo.md`.
-**Lý do:** người dùng không muốn đụng vào phần của bạn khác.
-**Áp dụng khi:** cần dữ liệu/kết quả từ repo nhóm, hoặc chép bài vào `huy task/`.
+## Dữ liệu và giao thức
+| Ngày | Quyết định | Lý do | Đã loại |
+|---|---|---|---|
+| 2026-11-19 | Dữ liệu chính là bộ của Khoa (Investing.com, 2.710 phiên, 13/01/2016–13/11/2026, 9 hàng hóa) | So được với kết quả của Khoa | Bộ Kaggle 2006–2026 |
+| 2026-11-29 | Tên theo nhóm: `data/processed/dataset_9_commodities_daily.csv`; `data/raw/` là 9 CSV gốc | Bản ghép không phải dữ liệu thô; hai file giống hệt nhau | Giữ `commodities_9_daily.csv` |
+| 2026-11-27 | Giao thức thực nghiệm theo tài liệu, notebook của Khoa (chi tiết ở `methods/data-and-protocol.md`); khi làm rõ việc mới phải nêu cả walk-forward | Khoa là người nhận xét, kiểm tra | Cách của các thành viên khác |
 
-Mốc commit đã đọc: `5255682` (28/11/2026; tóm tắt cũ tới `35b9f93` ở `notes/team-results-2026-11-19.md`). Lần sau chỉ xem commit mới hơn mốc này, đọc xong thì cập nhật mốc.
+## Tài liệu và báo cáo
+| Ngày | Quyết định | Lý do | Đã loại |
+|---|---|---|---|
+| 2026-11-19 | Bốn mô hình trong khung chương 4 chỉ để sẵn; đổi đề mục theo mô hình nhóm chạy, đề xuất rồi chờ đồng ý | Người dùng xác nhận | Chạy đủ 4 mô hình khung |
+| 2026-11-27 | `docs/notes/` là kho của người dùng: chỉ đọc khi được nhắc, chỉ ghi khi được bảo | Tách khỏi bộ nhớ làm việc của agent | Để lẫn tài liệu agent |
+| 2026-11-29 | Áp dụng ECC theo Kairo: `progress.md`, `plans/`, đặc tả sống `methods/`, `conventions.md`; bỏ `docs/rules/`, `docs/tasks/`, `docs/README.md` (quy tắc đặt cạnh chỗ áp dụng) | Một nguồn quy tắc, đọc đúng file cần | Giữ `docs/rules/` |
+| 2026-11-29 | Agent tự ghi bộ nhớ rồi báo; hỏi trước khi sửa quy tắc, cấu trúc, báo cáo Word, `notes/` (thay quy tắc hỏi mọi thay đổi) | Đỡ duyệt lẻ | Tự chủ hoàn toàn; hỏi mọi thay đổi |
+| 2026-11-29 | Tài liệu lỗi thời thì xóa; `docs/notes/archived/` chỉ giữ tư liệu còn đúng (thay quy tắc "không xóa") | Đã có git | Chuyển hết vào archived |
+| 2026-11-29 | Hỏi người dùng từng câu, kèm đề xuất và lựa chọn | Người dùng muốn trả lời nhanh | Gửi nhiều câu hỏi một lúc |
 
-## Dữ liệu chính theo bộ của Khoa
-- Loại: quyết-định · Ngày: 2026-11-19 · Trạng thái: còn đúng
-
-Dùng `data/raw/commodities_9_daily.csv` (Investing.com, 2.710 phiên, 13/01/2016 – 13/11/2026, 9 hàng hóa) làm dữ liệu chính. Không dùng bộ Kaggle 2006–2026 (Quân dùng) trừ khi người dùng đổi ý.
-**Lý do:** người dùng chốt "hiện tại cứ theo Khoa là chính" để số liệu so được với kết quả của Khoa.
-**Áp dụng khi:** chạy mô hình (t002 và các task sau), viết phần dữ liệu ở chương 4.
-
-## Khung chương 4 đổi theo mô hình nhóm làm
-- Loại: quyết-định · Ngày: 2026-11-19 · Trạng thái: còn đúng
-
-Bốn mô hình ARIMA, SVR, RNN, RNN+LSTM trong `docs/report/chapter-4.md` (và khung Word, xem `project-is403.md`) chỉ là khung để sẵn. Bảng kết quả và đề mục đổi theo mô hình nhóm thật sự chạy, không bắt nhóm chạy cho đủ 4 mô hình đó.
-**Lý do:** người dùng xác nhận khung chỉ để sẵn, đổi theo nhóm.
-**Áp dụng khi:** viết chương 3–4; khi nhóm chốt mô hình thì đề xuất sửa đề mục, chờ đồng ý rồi mới sửa.
-
-## Giao thức đánh giá: theo Khoa
-- Loại: quyết-định · Ngày: 2026-11-27 · Trạng thái: còn đúng
-
-Khi cần chọn giao thức thực nghiệm (holdout, walk-forward, chia validation, epoch...), làm theo tài liệu/notebook của Khoa (`Module1/Mythos_Copper_Module1_V20_V26.md`, `Module1/offical-notebooks/03_...WalkForward.ipynb`), không theo cách của các thành viên khác. Walk-forward của Khoa: từ mốc 80%, gập 63 phiên, train lại từ đầu mỗi gập, validation 10% cuối trước gập, 45 epoch, patience 7, seed 41–45.
-**Lý do:** Khoa là người nhận xét, kiểm tra; cách của các bạn khác còn sai.
-**Áp dụng khi:** thiết kế/sửa thực nghiệm cho task của Huy; khi đặt câu hỏi làm rõ task, phải nêu cả walk-forward nếu tài liệu của Khoa có.
-
-## `docs/notes/` là kho của người dùng
-- Loại: quyết-định · Ngày: 2026-11-27 · Trạng thái: còn đúng
-
-`docs/notes/` chỉ chứa tài liệu người dùng muốn giữ lại. Agent chỉ đọc khi người dùng nhắc tên file hoặc chủ đề, chỉ ghi khi được bảo; đường dẫn nằm trong `in-progress.md`, `decision.md` không tính là nhắc. Bộ nhớ agent phải đọc thường xuyên (quyết định, sửa lỗi, thông tin dự án) để ở `docs/`.
-**Lý do:** người dùng muốn tách kho riêng khỏi bộ nhớ làm việc của agent.
-**Áp dụng khi:** ghi nhớ điều gì mới, hoặc định mở một file trong `docs/notes/`.
+## Sửa lỗi agent
+| Ngày | Sai | Đúng |
+|---|---|---|
