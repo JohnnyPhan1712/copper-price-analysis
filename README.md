@@ -3,7 +3,7 @@
 Đồ án IS403 — Phân tích dữ liệu kinh doanh, lớp IS403.R11, nhóm 15. Dự báo giá đồng phiên kế tiếp và so sánh 5 phương pháp với mốc Naive.
 
 ## Tổng quan
-- **Bài báo nền tảng**: *Copper price prediction using LSTM recurrent neural network integrated simulated annealing algorithm* (PLOS ONE, 2023), `docs/references/base-paper/`.
+- **Bài báo nền tảng**: *Copper price prediction using LSTM recurrent neural network integrated simulated annealing algorithm* (PLOS ONE, 2023), https://doi.org/10.1371/journal.pone.0285631.
 - **Dữ liệu**: 2.710 phiên, 13/01/2016–13/11/2026, 9 hàng hóa (Investing.com); mục tiêu là giá đóng cửa Copper (USD/lb).
 - **Đánh giá**: MAE, RMSE, MAPE, R², DA; kiểm định Diebold–Mariano và Wilcoxon.
 
@@ -25,12 +25,12 @@ copper-price-analysis/
 │   └── 05_evaluation/
 ├── reports/
 │   ├── <phương pháp>/            # kết quả, cùng tên với notebook
-│   ├── eda, evaluation, benchmark, pipelines, slides
+│   ├── eda, benchmark, pipelines
 │   └── SOURCES.csv               # nguồn gốc từng file: repo nhóm, commit, SHA-256
 ├── tests/
-└── docs/                         # tài liệu, báo cáo (mục lục ở AGENTS.md)
+└── docs/methods/                 # phương pháp, giao thức, kết quả
 ```
-Quy ước đặt tên: `docs/conventions.md`. Phương pháp và kết quả: `docs/methods/`.
+Phương pháp và kết quả: `docs/methods/`.
 
 ## Luồng làm việc
 Dữ liệu gốc → `02` ghép → `03` EDA và kiểm định → `04` huấn luyện từng phương pháp (Kaggle, Colab) → `05` đánh giá → `reports/benchmark` → báo cáo, slide.

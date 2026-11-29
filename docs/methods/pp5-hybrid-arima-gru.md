@@ -26,5 +26,3 @@ Notebook `notebooks/04_modeling/hybrid_arima_gru/04_hybrid_arima_gru.ipynb` (có
 | 2026-11-22 | FS03, FS05: ARIMA vẫn trên Copper, GRU chỉ nhận biến ngoại sinh; ghi rõ "không hoàn toàn bỏ lịch sử Copper" | Giống cách Công, Vĩ |
 | 2026-11-22 | Kiến trúc, scaler, validation theo Khoa; cấu hình cố định trước, báo đủ 6 FS | Để nhóm gộp được, không chọn theo test |
 | 2026-11-27 | Thêm walk-forward đúng giao thức Khoa | Bạn trong nhóm góp ý bản holdout chưa phải walk-forward |
-
-Trao đổi đầy đủ: `docs/notes/archived/tasks/t003-hybrid-six-feature-sets.md` (đọc khi được nhắc).

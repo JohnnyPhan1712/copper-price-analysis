@@ -19,7 +19,7 @@ Không SA: holdout seed 42, 5 mô hình × 6 FS × 4 tỷ lệ × 3 chiến lư�
 | Không SA, chính thức | `reports/baselines/nonsa_*.csv` (giải nén từ `03_nonsa_artifacts.zip` của nhóm) |
 | SA | `reports/sa_lstm/v21_h1_ablation`, `v22_wti`, `v23_gapfill`, `v25_fairness` |
 | Không SA, lần chạy cũ | `reports/baselines/v20_full_protocol`, `v22_wti` |
-| Báo cáo | `reports/module1_experiment_report.md`, `reports/evaluation/evaluate_module1.html` |
+| Báo cáo | `reports/module1_experiment_report.md` |
 
 ## Lưu ý
 - Notebook 02 (SA), 04 và 05 chính thức không có output; số SA-LSTM lấy từ các lần chạy V21–V25.

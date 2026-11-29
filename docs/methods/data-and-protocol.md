@@ -34,4 +34,4 @@ Test đều kết thúc 13/11/2026 nên bốn tập test lồng nhau, không ph�
 ## Đánh giá
 - Naive = giá hôm qua; là mốc so sánh bắt buộc.
 - MAE, RMSE, MAPE, R², DA; ý nghĩa thống kê bằng Diebold–Mariano (HAC) và Wilcoxon + Holm.
-- EDA và kiểm định: `reports/eda/`, notebook `notebooks/03_eda/`. Mẫu EDA V26 (tới 12/11/2024) lấn vào test 80/20 nên không gọi là "chỉ train" cho mốc đó (`reports/module1_experiment_report.md` mục 1.3.1).
+- EDA và kiểm định: `reports/eda/`, notebook `notebooks/03_eda/`. EDA chính thức dùng 1.951 phiên tới 06/12/2023, không lấn val và test (`reports/eda/00_split_leakage_audit.csv`). EDA V26 cũ (2.195 phiên, tới 12/11/2024) lấn test 80/20 (`reports/module1_experiment_report.md` mục 1.3.1); không dẫn lẫn hai bản.

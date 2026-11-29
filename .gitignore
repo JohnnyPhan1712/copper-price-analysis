@@ -41,3 +41,13 @@ notebooks/.ipynb_checkpoints/
 
 
 .playwright-mcp/
+
+# Không phải sản phẩm nộp (giữ trên máy)
+/AGENTS.md
+/CLAUDE.md
+/docs/*
+!/docs/methods/
+/reports/slides/
+/reports/evaluation/
+/reports/pipelines/03_cnn_lstm.png
+/reports/pipelines/04_cnn_gru.png
