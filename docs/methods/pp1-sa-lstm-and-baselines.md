@@ -22,5 +22,6 @@ Không SA: holdout seed 42, 5 mô hình × 6 FS × 4 tỷ lệ × 3 chiến lư�
 | Báo cáo | `reports/module1_experiment_report.md` |
 
 ## Lưu ý
-- Notebook 02 (SA), 04 và 05 chính thức không có output; số SA-LSTM lấy từ các lần chạy V21–V25.
+- Notebook 02 (SA), 04 và 05 chính thức không có output; số SA-LSTM lấy từ các lần chạy V21–V25. Notebook V21, V22 có output nằm ở `notebooks/04_modeling/sa_lstm/`; MAE 90/10 Expanding trong output khớp `results_h1_ablation.csv` (20/20 và 5/5 dòng).
+- V21: ô huấn luyện lưu output của lần chạy lại bị ngắt (`KeyboardInterrupt` sau 1/100 job); bảng kết quả bên dưới là của lần chạy đủ trước đó. V22 chạy đủ 30/30 job.
 - Phần lớn số PP1 ở 90/10 chỉ có 1 seed; so với PP khác (5 seed) phải ghi rõ.
