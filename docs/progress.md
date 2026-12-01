@@ -9,6 +9,7 @@
 2. Bản nộp: đã lọc, push `ef11dc0` (606 file, giữ lịch sử; 122 file bỏ theo dõi còn trên máy và xem được ở `c5531ac`). Đã chép thêm notebook V21, V22 (đã push `11e4a39`). Theo ý người dùng ("thà đủ còn hơn bỏ xót"): đã chép thêm 1.012 file từ `7531c52` (notebook V20–V26, dự đoán, loss, HTML của Khoa, script Vĩ) và viết `requirements.txt`; 1.613 hash `SOURCES.csv` khớp, test 4/4; **đã commit và push `66fc45a`** (2026-12-01, repo đang công khai); sau đó bỏ khối gitignore, đưa cả `docs/`, `AGENTS.md` lên để làm trên cloud. Vẫn bỏ: 720 `.keras`, `scalers.npz`, zip, ảnh trùng.
 3. Nộp thầy: `docs/submission/Nhom15.zip` (không lên git) gồm `Nhom15_Slide.pdf` 29 trang và 31 HTML. PDF hoàn thiện trên máy bằng `docs/submission/finish_slide.py` từ bản sao Canva `DAHcTL4zODY`; bản Canva gốc của nhóm (`DAHcMiyh71M`) không có các chỉnh này.
    - 2026-12-01: theo yêu cầu của Huy đã sửa 8 chỗ chữ và ghi chú Slide 20–22 trên bản gốc `DAHcMiyh71M`, và cập nhật `docs/presentation-hybrid-arima-gru.md` (kiến thức, lời thoại, 13 câu hỏi). PDF và zip trong `docs/submission/` (29 trang) chưa có các sửa này và chưa có hai slide kết quả Hybrid (21–22).
+   - 2026-12-01: script dựng ảnh Slide 21–22 và xuất PDF ôn nằm ở `reports/slides/hybrid_arima_gru/` (README trong đó); ảnh dựng lại trùng từng điểm ảnh bản đang trên Canva.
 4. Báo cáo: chỉ làm khi người dùng đề cập (`docs/notes/reports/`). Chương 3–5 còn khung mẫu, đề mục chưa đổi theo 5 phương pháp.
 
 ## Tồn đọng (báo nhóm, không tự sửa)
