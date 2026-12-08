@@ -7,16 +7,20 @@ Trên cùng bộ dữ liệu, sáu bộ đặc trưng (FS01--FS06) và giao th�
 \caption{TỔNG HỢP KIẾN TRÚC, SIÊU THAM SỐ VÀ PHẠM VI THỰC NGHIỆM CỦA NĂM PHƯƠNG PHÁP}
 \label{tab:methods_summary}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabularx}{\textwidth}{l l X c c}
 \toprule
 \textbf{Mã} & \textbf{Phương pháp} & \textbf{Kiến trúc \& cơ chế cốt lõi (theo đúng mã nguồn đã chạy)} & \textbf{Mục tiêu} & \textbf{Seed / Giao thức} \\
 \midrule
-PP1 & SA-LSTM \& Nền & Paper SA-LSTM (39$\to$111, lr $5\times 10^{-5}$, 77.5k params) \& Reopt SA; Non-SA: LSTM/GRU (64$\to$32$\to$16$\to$1), Ridge ($L_2$) & Direct \& Residual & 1 seed holdout; 5 seed WF-63 (FS06) \\
-PP2 & TPE-LSTM vs SA & Hai tầng LSTM tối ưu $(u_1, u_2, \text{lr})$ trong $[16,96]\times[24,160]\times[10^{-5},3\times 10^{-3}]$; 16 trial/15 ep trên 80/20, khóa cho 6 bối cảnh & Direct \& Residual & 5 seed (41--45), 6 bối cảnh holdout \\
+PP1 & SA-LSTM \& Nền & Paper SA-LSTM (39$\to$111, lr $5\times 10^{-5}$, 77.5k tham số) \& Reoptimized SA; Non-SA: LSTM/GRU (64$\to$32$\to$16$\to$1), Ridge ($L_2$) & Direct \& Residual & 1 seed holdout; 5 seed WF-63 (FS06) \\
+\addlinespace[3pt]
+PP2 & TPE-LSTM vs SA & Hai tầng LSTM tối ưu $(u_1, u_2, \text{lr})$ trong $[16, 96]\times[24, 160]\times[10^{-5}, 3\times 10^{-3}]$; 16 trial/15 ep trên 80/20, khóa cho 6 bối cảnh & Direct \& Residual & 5 seed (41--45), 6 bối cảnh holdout \\
+\addlinespace[3pt]
 PP3 & iTransformer & Đảo trục $(22, K)\to(K, 22)$; Embed 48; 2 Encoder (4 head, $d_k=12$, FFN 96 GELU); Flatten$\to$32$\to$1; Adam $3\times 10^{-4}$ & Direct \& Residual & 5 seed, 12 bối cảnh (720 lượt/6 FS) \\
+\addlinespace[3pt]
 PP4 & Walk-Forward LSTM & Kiến trúc LSTM 39$\to$111 (lr $5\times 10^{-5}$); sàng lọc validation chọn $W^*=756$, refit mỗi $S^*=40$ phiên, \texttt{cold\_start} & Direct \& Residual & 5 seed WF (80/20, 90/10); 1 seed mở rộng \\
-PP5 & Hybrid ARIMA--GRU & $\text{auto\_arima}$ trên Copper $\hat{L}_t$ + GRU (64$\to$32$\to$16$\to$1, Adam $10^{-3}$) học phần dư $e_t = y_t - \hat{L}_t$; cộng $\hat{y}_t = \hat{L}_t + \hat{N}_t$ & Hybrid \& GRU Direct & 5 seed holdout (6 bối cảnh) + WF-63 (9 gập) \\
+\addlinespace[3pt]
+PP5 & Hybrid ARIMA--GRU & \texttt{auto\_arima} trên Copper $\hat{L}_t$ + GRU (64$\to$32$\to$16$\to$1, Adam $10^{-3}$) học phần dư $e_t = y_t - \hat{L}_t$; cộng $\hat{y}_t = \hat{L}_t + \hat{N}_t$ & Hybrid \& GRU Direct & 5 seed holdout (6 bối cảnh) + WF-63 (9 gập) \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -26,7 +30,8 @@ Mạng LSTM \cite{hochreiter1997lstm} điều tiết luồng thông tin qua ba c
 \begin{align}
 f_t &= \sigma(W_f [h_{t-1}, x_t] + b_f), \\
 i_t &= \sigma(W_i [h_{t-1}, x_t] + b_i), \\
-\tilde{c}_t &= \tanh(W_c [h_{t-1}, x_t] + b_c), \quad c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, \\
+\tilde{c}_t &= \tanh(W_c [h_{t-1}, x_t] + b_c), \\
+c_t &= f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, \\
 o_t &= \sigma(W_o [h_{t-1}, x_t] + b_o), \quad h_t = o_t \odot \tanh(c_t),
 \end{align}
 trong đó $\sigma(\cdot)$ là hàm sigmoid và $\odot$ là tích Hadamard từng phần tử. Mạng GRU \cite{cho2014gru} rút gọn cấu trúc còn hai cổng cập nhật ($z_t$) và đặt lại ($r_t$), giúp giảm khoảng 24\% số tham số so với LSTM cùng chiều ẩn:
@@ -39,7 +44,7 @@ h_t &= (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t.
 
 Phạm vi chính thức của PP1 gồm chín mô hình được huấn luyện (loại bỏ các biến thể CNN khỏi đánh giá chính thức):
 \begin{itemize}
-    \item \textit{Nhánh SA (Direct):} Tái hiện Paper SA-LSTM \cite{chen2023copper} với cấu trúc $\text{LSTM}(39) \to \text{LSTM}(111) \to \text{Dense}(32) \to \text{Dropout}(0.2) \to \text{Dense}(1)$ (77.369--77.681 tham số tùy $K$, Adam $\text{lr}=5 \times 10^{-5}$), đối chứng với Reoptimized SA-LSTM (chạy lại SA trên tập validation), Baseline LSTM và SimpleRNN.
+    \item \textit{Nhánh SA (Direct):} Tái hiện Paper SA-LSTM \cite{chen2023copper} với cấu trúc $\text{LSTM}(39) \to \text{LSTM}(111) \to \text{Dense}(32) \to \text{Dropout}(0.2) \to \text{Dense}(1)$ (77\,369--77\,681 tham số tùy $K$, Adam $\text{lr}=5 \times 10^{-5}$), đối chứng với Reoptimized SA-LSTM (chạy lại SA trên tập validation), Baseline LSTM và SimpleRNN.
     \item \textit{Nhánh Non-SA:} Hai mạng hồi tiếp LSTM(64) $\to$ Dropout $\to$ LSTM(32) $\to$ Dropout $\to$ Dense(16) $\to$ Dense(1) ($\approx 29.9\text{k}$--$30.9\text{k}$ tham số) và GRU tương ứng ($\approx 22.8\text{k}$--$23.6\text{k}$ tham số) trên cả Direct và Residual, cùng mô hình tuyến tính chuẩn tắc \textbf{Ridge Residual}:
     \begin{equation}
     \hat{\beta} = \arg\min_{\beta} \sum_{t=1}^{N_{\text{tr}}} \left(\Delta y_t - \beta^\top x_t^{\text{flat}}\right)^2 + \lambda \|\beta\|_2^2,

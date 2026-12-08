@@ -48,10 +48,15 @@
 \fi\fi\fi}
 \makeatother
 
-% Chỉnh khoảng cách bảng/hình hợp lý trong bố cục 2 cột
-\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\floatsep}{7pt plus 2pt minus 2pt}
-\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+% Chỉnh khoảng cách bảng/hình và giãn dòng bảng thoáng chuẩn IEEE
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+
+% Macro tiêu đề cột 2 tầng gọn gàng (không cần gói ngoài)
+\newcommand{\thc}[2]{\begin{tabular}{@{}c@{}}\textbf{#1}\\[-1.5pt]\textbf{#2}\end{tabular}}
+\newcommand{\thr}[2]{\begin{tabular}{@{}r@{}}\textbf{#1}\\[-1.5pt]\textbf{#2}\end{tabular}}
 
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
@@ -101,7 +106,7 @@ Trường ĐH CNTT, ĐHQG-HCM\\
 \maketitle
 
 \begin{abstract}
-Dự báo giá đồng hàng ngày là bài toán thách thức do tính không dừng, biến động thay đổi theo chế độ thị trường và xu hướng sát bước ngẫu nhiên. Kế thừa và kiểm chứng lại nghiên cứu SA-LSTM của Chen và cộng sự (2023), đồ án này xây dựng một khung thực nghiệm chống rò rỉ thống nhất trên 2.710 phiên giao dịch (13/01/2016--13/11/2026) gồm chín hàng hóa, sáu bộ đặc trưng (FS01--FS06), bốn mốc chia theo thời gian và ba chiến lược huấn luyện (Expanding, Rolling 756 và Recency-Weighted). Chúng tôi đối chiếu có kiểm soát năm hướng tiếp cận: (1) SA-LSTM và các mô hình nền LSTM, GRU, Ridge; (2) tối ưu siêu tham số bằng Tree-structured Parzen Estimator (TPE-LSTM) đối chứng công bằng với SA-LSTM; (3) kiến trúc Transformer đảo trục (iTransformer); (4) Walk-Forward LSTM huấn luyện lại định kỳ; và (5) mô hình lai Hybrid ARIMA--GRU. Mọi dự báo từng ngày được gom về một quy trình đánh giá chung (MAE, RMSE, MAPE, $R^2$, DA) cùng kiểm định Diebold--Mariano (HAC Newey--West) và Wilcoxon có hiệu chỉnh Holm--Bonferroni so với mốc bắt buộc Naive ($\hat{y}_t = y_{t-1}$). Kết quả cho thấy ba phát hiện cốt lõi: thứ nhất, chuyển mục tiêu học từ dự báo mức giá trực tiếp (Direct) sang học phần dư chênh lệch (Residual) là yếu tố quyết định nhất, giảm MAE từ 4,7 đến 18,3 lần ở mọi kiến trúc (100\% cặp kiểm định thắng với $p_{\text{Holm}} \le 2.19 \times 10^{-30}$ cho các mô hình 5 seed); thứ hai, tối ưu siêu tham số TPE thắng SA rõ trên tập validation (26/30 lượt Direct) nhưng không chuyển thành ưu thế tổng quát trên tập test (ở nhánh Residual, SA nhỉnh hơn nhẹ trên 180 lượt với $p = 0.0132$ nhưng độ chênh MAE chỉ 0.00014 USD/lb); thứ ba, ở nhánh Residual trên 36 cấu hình chung, mọi mô hình đều bám sát và không vượt mốc Naive (MAE 0.07469 USD/lb) một cách ổn định, trong đó bộ đơn biến chỉ gồm giá đồng (FS01) ổn định hơn các bộ bổ sung biến ngoại sinh. Nghiên cứu đồng thời phân tích rõ vai trò của hiệu chỉnh Holm và hệ quả của việc các tập test bị lồng nhau khi so sánh mô hình chuỗi thời gian.
+Dự báo giá đồng hàng ngày là bài toán thách thức do tính không dừng, biến động thay đổi theo chế độ thị trường và xu hướng sát bước ngẫu nhiên. Kế thừa và kiểm chứng lại nghiên cứu SA-LSTM của Chen và cộng sự (2023), đồ án này xây dựng một khung thực nghiệm chống rò rỉ thống nhất trên 2\,710 phiên giao dịch (13/01/2016--13/11/2026) gồm chín hàng hóa, sáu bộ đặc trưng (FS01--FS06), bốn mốc chia theo thời gian và ba chiến lược huấn luyện (Expanding, Rolling 756 và Recency-Weighted). Chúng tôi đối chiếu có kiểm soát năm hướng tiếp cận: (1) SA-LSTM và các mô hình nền LSTM, GRU, Ridge; (2) tối ưu siêu tham số bằng Tree-structured Parzen Estimator (TPE-LSTM) đối chứng công bằng với SA-LSTM; (3) kiến trúc Transformer đảo trục (iTransformer); (4) Walk-Forward LSTM huấn luyện lại định kỳ; và (5) mô hình lai Hybrid ARIMA--GRU. Mọi dự báo từng ngày được gom về một quy trình đánh giá chung (MAE, RMSE, MAPE, $R^2$, DA) cùng kiểm định Diebold--Mariano (HAC Newey--West) và Wilcoxon có hiệu chỉnh Holm--Bonferroni so với mốc bắt buộc Naive ($\hat{y}_t = y_{t-1}$). Kết quả cho thấy ba phát hiện cốt lõi: thứ nhất, chuyển mục tiêu học từ dự báo mức giá trực tiếp (Direct) sang học phần dư chênh lệch (Residual) là yếu tố quyết định nhất, giảm MAE từ 3.8 đến 18.3 lần ở mọi kiến trúc (100\% cặp kiểm định thắng với $p_{\text{Holm}} \le 2.19 \times 10^{-30}$ cho các mô hình 5 seed); thứ hai, tối ưu siêu tham số TPE thắng SA rõ trên tập validation (26/30 lượt Direct) nhưng không chuyển thành ưu thế tổng quát trên tập test (ở nhánh Residual, SA nhỉnh hơn nhẹ trên 180 lượt với $p = 0.0132$ nhưng độ chênh MAE chỉ 0.00014 USD/lb); thứ ba, ở nhánh Residual trên 36 cấu hình chung, mọi mô hình đều bám sát và không vượt mốc Naive (MAE 0.07469 USD/lb) một cách ổn định, trong đó bộ đơn biến chỉ gồm giá đồng (FS01) ổn định hơn các bộ bổ sung biến ngoại sinh. Nghiên cứu đồng thời phân tích rõ vai trò của hiệu chỉnh Holm và hệ quả của việc các tập test bị lồng nhau khi so sánh mô hình chuỗi thời gian.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -115,7 +120,6 @@ Dự báo giá đồng, chuỗi thời gian tài chính, học phần dư, SA-LS
 \input{sections/05_results_discussion}
 \input{sections/06_conclusion}
 
-\IEEEtriggeratref{9}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

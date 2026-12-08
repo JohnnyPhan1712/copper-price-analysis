@@ -1,5 +1,5 @@
 # Báo cáo LaTeX đồ án IS403 (IEEE 2 cột, tiếng Việt)
-- Bắt đầu: 2026-12-08 · Trạng thái: hoàn thành bản đầu (chờ người dùng duyệt)
+- Bắt đầu: 2026-12-08 · Trạng thái: hoàn thành & đã rà soát toàn diện 13/13 trang (chờ người dùng duyệt / quyết định push)
 - Mục tiêu: Xây dựng bài báo cáo LaTeX hoàn chỉnh theo mẫu IEEE 2 cột (`IEEEtran`, tiếng Việt, biên dịch `xelatex`), dài khoảng 12–16 trang tại `paper/`, mọi con số đối chiếu 100% với CSV trong `reports/`.
 - Không làm: Không chạy lại huấn luyện mô hình; không tự đọc/sửa `docs/notes/` (trừ 2 PDF mẫu đã tham khảo); không push GitHub khi chưa được yêu cầu.
 
@@ -15,7 +15,7 @@
 - [x] 4. Viết `04_methodology.tex` (công thức và cấu hình code-faithful của 5 phương pháp PP1–PP5) và hoàn thiện `references.bib`.
 - [x] 5. Viết `05_results_discussion.tex` (6 mục A–F tách nhóm theo góp ý thầy + Walk-Forward, bảng số & hình chọn lọc) và `06_conclusion.tex`.
 - [x] 6. Biên dịch `paper/main.pdf` (13 trang), kiểm soát cảnh báo LaTeX (0 `Overfull \hbox`, 0 undefined refs), đối chiếu 206/206 mốc số liệu với CSV nguồn, và rà trực quan toàn bộ trang PDF.
-- [x] 7. Cập nhật `docs/progress.md`, chạy `tests/test_walk_forward_lstm.py`, kiểm `SOURCES.csv` và commit sạch.
+- [x] 7. Rà soát toàn diện 13/13 trang (căn hàng tác giả, sửa Small Caps tiếng Việt, thiết kế lại 12 bảng & tách chú thích khỏi `tabular*`, tách công thức rơi số, đồng bộ `.` thập phân / `\,` nghìn, khớp Tóm tắt–Mục V-A, cân cột trang cuối), cập nhật `docs/progress.md`, chạy `tests/test_walk_forward_lstm.py`, kiểm `SOURCES.csv` và commit sạch.
 
 ## Rủi ro
 - Tràn cột trong bố cục IEEE 2 cột: dùng `table*` (bảng rộng 2 cột) kèm `booktabs`, `tabularx` hoặc `\scriptsize`/`\footnotesize` có kiểm tra trực quan từng trang.

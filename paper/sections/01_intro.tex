@@ -9,7 +9,7 @@ Trong các nghiên cứu gần đây, mạng nơ-ron hồi tiếp Long Short-Ter
     \item \textit{Bỏ qua lịch sử giá đồng và thiếu so sánh đa kiến trúc công bằng:} Sử dụng độc lập ba biến ngoại sinh (WTI, vàng, bạc) mà không kiểm tra vai trò của chính chuỗi giá đồng, cũng như thiếu đối chứng giữa các cơ chế tối ưu siêu tham số, kiến trúc Transformer hiện đại, huấn luyện cập nhật theo thời gian và mô hình lai tuyến tính -- phi tuyến.
 \end{itemize}
 
-Xuất phát từ các khoảng trống trên, nhóm nghiên cứu thiết kế một khung thực nghiệm mở rộng, chống rò rỉ dữ liệu nghiêm ngặt trên 2.710 phiên giao dịch (13/01/2016--13/11/2026), đồng bộ sáu bộ đặc trưng (FS01--FS06), bốn tỷ lệ chia theo thời gian và ba chiến lược sử dụng dữ liệu huấn luyện. Trên nền tảng giao thức chung đó, nghiên cứu triển khai và so sánh toàn diện năm hướng tiếp cận:
+Xuất phát từ các khoảng trống trên, nhóm nghiên cứu thiết kế một khung thực nghiệm mở rộng, chống rò rỉ dữ liệu nghiêm ngặt trên 2\,710 phiên giao dịch (13/01/2016--13/11/2026), đồng bộ sáu bộ đặc trưng (FS01--FS06), bốn tỷ lệ chia theo thời gian và ba chiến lược sử dụng dữ liệu huấn luyện. Trên nền tảng giao thức chung đó, nghiên cứu triển khai và so sánh toàn diện năm hướng tiếp cận:
 \begin{enumerate}
     \item \textbf{PP1 -- SA-LSTM và các mô hình nền:} Tái hiện và kiểm định SA-LSTM, đối chiếu với LSTM, GRU (hai nhánh Direct/Residual) và hồi quy tuyến tính có điều chuẩn Ridge Residual.
     \item \textbf{PP2 -- TPE-LSTM đối chứng SA-LSTM:} Thay thuật toán tối ưu siêu tham số SA bằng Tree-structured Parzen Estimator (TPE) dưới cùng ngân sách 16 lượt thử và không gian tìm kiếm.

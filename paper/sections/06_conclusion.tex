@@ -11,9 +11,9 @@
 \end{enumerate}
 
 \subsection{Kết luận và hướng phát triển}
-Qua quá trình hệ thống hóa và kiểm định chống rò rỉ trên 2.710 phiên giao dịch giá đồng (2016--2026) với năm hướng tiếp cận học sâu và mô hình lai, nghiên cứu rút ra bốn kết luận chính:
+Qua quá trình hệ thống hóa và kiểm định chống rò rỉ trên 2\,710 phiên giao dịch giá đồng (2016--2026) với năm hướng tiếp cận học sâu và mô hình lai, nghiên cứu rút ra bốn kết luận chính:
 \begin{enumerate}
-    \item \textbf{Biểu diễn mục tiêu (Residual so với Direct) quan trọng hơn nhiều so với thay đổi kiến trúc hay bộ tối ưu:} Chuyển sang học phần dư $\Delta y_t$ giảm MAE từ 73\% đến 94.5\% ở toàn bộ tám nhóm mô hình (100\% cặp kiểm định thắng), khắc phục hoàn toàn hiện tượng mất khả năng ngoại suy của mạng học sâu khi giá đồng lập đỉnh lịch sử mới.
+    \item \textbf{Biểu diễn mục tiêu (Residual so với Direct) quan trọng hơn nhiều so với thay đổi kiến trúc hay bộ tối ưu:} Chuyển sang học phần dư $\Delta y_t$ giảm MAE từ 73.3\% đến 94.5\% ở toàn bộ tám nhóm mô hình (100\% cặp kiểm định thắng), khắc phục hoàn toàn hiện tượng mất khả năng ngoại suy của mạng học sâu khi giá đồng lập đỉnh lịch sử mới.
     \item \textbf{Tối ưu siêu tham số TPE không vượt SA một cách tổng quát:} Dù TPE giảm sâu MSE trên tập validation ở nhánh Direct (26/30 lượt), ưu thế này không giữ được trên tập kiểm thử ngoài mẫu; ở nhánh Residual, SA thậm chí nhỉnh hơn nhẹ trên 180 lượt ($p = 0.0132$), còn TPE chỉ thắng rõ trên bộ \texttt{FS02}.
     \item \textbf{Giá đồng hàng ngày sát bước ngẫu nhiên và mốc Naive rất khó bị đánh bại:} Trên cả 36 cấu hình holdout lẫn các giao thức Walk-Forward 40 và 63 phiên, mọi mô hình Residual đều bám sát mốc Naive (0.07469 USD/lb trên 36 cấu hình; 0.07708 ở 90/10) mà không tạo ra cải thiện ổn định có ý nghĩa thống kê, với độ chính xác hướng biến động quanh 50\%. Trong nhóm các mô hình 5 seed holdout, iTransformer đạt MAE trung bình tốt nhất (0.07763), còn bộ đơn biến \texttt{FS01} và chiến lược Expanding cho độ ổn định cao nhất.
     \item \textbf{Tính chặt chẽ thống kê khi so sánh đa mô hình:} Áp dụng hiệu chỉnh Holm--Bonferroni, kiểm định theo ngày DM-HAC và tách kết luận theo từng trục (thay vì gộp ép các tập test lồng nhau) là cần thiết để tránh phát hiện giả.
