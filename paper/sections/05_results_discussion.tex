@@ -1,4 +1,4 @@
-\section{Kết quả thực nghiệm và Thảo luận}
+\section{KẾT QUẢ THỰC NGHIỆM VÀ THẢO LUẬN}
 
 Toàn bộ dự báo từng ngày của năm phương pháp (bao gồm bộ dữ liệu 5 seed mới nhất của iTransformer ở commit \texttt{430d395}) được gom về một quy trình tính toán chung và đối chiếu khớp với các bảng CSV của từng thành viên trước khi tổng hợp. Để trả lời trực diện từng câu hỏi khoa học mà không trộn lẫn các biến gây nhiễu, kết quả được phân tách thành sáu mạch phân tích độc lập dưới đây.
 
@@ -7,7 +7,7 @@ Bảng~\ref{tab:direct_vs_residual} và Hình~\ref{fig:direct_vs_res} cho thấy
 
 \begin{table*}[t]
 \centering
-\caption{Đối chiếu mục tiêu Direct và Residual trên tất cả các kiến trúc}
+\caption{ĐỐI CHIẾU MỤC TIÊU DIRECT VÀ RESIDUAL TRÊN TẤT CẢ CÁC KIẾN TRÚC}
 \label{tab:direct_vs_residual}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -51,7 +51,7 @@ Nguyên nhân vật lý của hiện tượng này được thấy rõ ở Hình
 
 \begin{table*}[t]
 \centering
-\caption{Đối chứng TPE-LSTM và SA-LSTM: tổng hợp 180 lượt (Direct/Residual) và tách theo từng bộ đặc trưng cho nhánh Residual}
+\caption{ĐỐI CHỨNG TPE-LSTM VÀ SA-LSTM: TỔNG HỢP 180 LƯỢT (DIRECT/RESIDUAL) VÀ TÁCH THEO TỪNG BỘ ĐẶC TRƯNG CHO NHÁNH RESIDUAL}
 \label{tab:sa_vs_tpe}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -100,7 +100,7 @@ Bảng~\ref{tab:methods_36cfg} tổng hợp hiệu năng nhánh Residual của t
 
 \begin{table*}[t]
 \centering
-\caption{Hiệu năng nhánh Residual trên 36 cấu hình holdout chung so với mốc Naive (iTransformer cập nhật bản 5 seed mới nhất)}
+\caption{HIỆU NĂNG NHÁNH RESIDUAL TRÊN 36 CẤU HÌNH HOLDOUT CHUNG SO VỚI MỐC NAIVE (iTRANSFORMER CẬP NHẬT BẢN 5 SEED MỚI NHẤT)}
 \label{tab:methods_36cfg}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -138,7 +138,7 @@ Kết quả thể hiện một bức tranh nhất quán và đáng suy ngẫm: \
 
 \begin{table*}[t]
 \centering
-\caption{Tổng hợp kết quả thực nghiệm Walk-Forward 5 seed (PP1 chu kỳ 63, PP4 chu kỳ 40, PP5 chu kỳ 63)}
+\caption{TỔNG HỢP KẾT QUẢ THỰC NGHIỆM WALK-FORWARD 5 SEED (PP1 CHU KỲ 63, PP4 CHU KỲ 40, PP5 CHU KỲ 63)}
 \label{tab:walkforward}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -174,7 +174,7 @@ Hình~\ref{fig:fs_heatmap} trình bày bản đồ nhiệt chênh lệch MAE (\%
 
 \begin{table*}[t]
 \centering
-\caption{MAE nhánh Residual (USD/lb) theo sáu bộ đặc trưng tại mốc chính 90/10 Expanding}
+\caption{MAE NHÁNH RESIDUAL (USD/LB) THEO SÁU BỘ ĐẶC TRƯNG TẠI MỐC CHÍNH 90/10 EXPANDING}
 \label{tab:fs_90_10}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -203,7 +203,7 @@ Ba kết luận đáng chú ý được rút ra từ phân tích đặc trưng:
 
 \begin{table}[t]
 \centering
-\caption{Kiểm định nhân quả Granger trên tỷ suất sinh lời (1.950 phiên tiền kiểm đến 06/12/2023)}
+\caption{KIỂM ĐỊNH NHÂN QUẢ GRANGER TRÊN TỶ SUẤT SINH LỜI (1.950 PHIÊN TIỀN KIỂM ĐẾN 06/12/2023)}
 \label{tab:granger}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -225,7 +225,7 @@ Bảng~\ref{tab:split_strategy} tách rõ hai trục cấu hình thời gian: (i
 
 \begin{table*}[t]
 \centering
-\caption{MAE nhánh Residual (TB 6 FS, USD/lb) theo bốn mốc tỷ lệ chia (Expanding) và theo ba chiến lược tại mốc 90/10}
+\caption{MAE NHÁNH RESIDUAL (TB 6 FS, USD/LB) THEO BỐN MỐC TỶ LỆ CHIA (EXPANDING) VÀ THEO BA CHIẾN LƯỢC TẠI MỐC 90/10}
 \label{tab:split_strategy}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -257,7 +257,7 @@ Trong trao đổi phản biện chuyên môn, hai câu hỏi phương pháp lu�
 
 \begin{table*}[t]
 \centering
-\caption{Kiểm định Wilcoxon ghép cặp của iTransformer Residual so với 7 đối thủ (hiệu chỉnh Holm--Bonferroni)}
+\caption{KIỂM ĐỊNH WILCOXON GHÉP CẶP CỦA iTRANSFORMER RESIDUAL SO VỚI 7 ĐỐI THỦ (HIỆU CHỈNH HOLM--BONFERRONI)}
 \label{tab:holm}
 \scriptsize
 \setlength{\tabcolsep}{2pt}

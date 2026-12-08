@@ -22,10 +22,31 @@
 
 % --- Việt hóa nhãn chuẩn IEEEtran ---
 \renewcommand{\figurename}{Hình}
-\renewcommand{\tablename}{Bảng}
+\renewcommand{\tablename}{BẢNG}
 \renewcommand{\abstractname}{Tóm tắt}
 \renewcommand{\IEEEkeywordsname}{Từ khóa}
-\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
+
+% Khắc phục lỗi font Times New Roman thiếu glyph Small Caps cho nguyên âm có dấu tiếng Việt:
+% thay \scshape bằng chữ IN HOA thật cỡ chuẩn IEEE ở tiêu đề mục và tiêu đề bảng
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}%
+{0.7ex plus 1ex minus 0ex}{\normalfont\small\centering}}%
+\long\def\@makecaption#1#2{%
+\ifx\@captype\@IEEEtablestring%
+\footnotesize\bgroup\par\centering\@IEEEtabletopskipstrut{\normalfont\footnotesize #1}\\{\normalfont\footnotesize #2}\par\addvspace{0.5\baselineskip}\egroup%
+\@IEEEtablecaptionsepspace
+\else
+\@IEEEfigurecaptionsepspace
+\setbox\@tempboxa\hbox{\normalfont\footnotesize {#1.}\nobreakspace\nobreakspace #2}%
+\ifdim \wd\@tempboxa >\hsize%
+\setbox\@tempboxa\hbox{\normalfont\footnotesize {#1.}\nobreakspace\nobreakspace}%
+\parbox[t]{\hsize}{\normalfont\footnotesize\noindent\unhbox\@tempboxa#2}%
+\else%
+\ifCLASSOPTIONconference \hbox to\hsize{\normalfont\footnotesize\hfil\box\@tempboxa\hfil}%
+\else \hbox to\hsize{\normalfont\footnotesize\box\@tempboxa\hfil}%
+\fi\fi\fi}
+\makeatother
 
 % Chỉnh khoảng cách bảng/hình hợp lý trong bố cục 2 cột
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}

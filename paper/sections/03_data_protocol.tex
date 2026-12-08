@@ -1,11 +1,11 @@
-\section{Dữ liệu và Giao thức thực nghiệm}
+\section{DỮ LIỆU VÀ GIAO THỨC THỰC NGHIỆM}
 
 \subsection{Bộ dữ liệu và sáu bộ đặc trưng}
 Bộ dữ liệu chính được thu thập từ Investing.com cho chín loại hàng hóa giao dịch hàng ngày giai đoạn \textbf{13/01/2016--13/11/2026}, gồm đúng \textbf{2.710 phiên} sau khi ghép theo giao ngày giao dịch chung (\texttt{dataset\_9\_commodities\_daily.csv}). Kiểm toán chất lượng dữ liệu xác nhận không có giá trị thiếu (\texttt{missing = 0}) và không có giá trị không dương ở cả chín chuỗi. Biến mục tiêu là giá đóng cửa của đồng (\texttt{Copper}, đơn vị USD/lb) ở phiên kế tiếp $y_t$, sử dụng cửa sổ nhìn lại cố định $L = 22$ phiên ($t-22, \dots, t-1$, xấp xỉ một tháng giao dịch) với tầm dự báo $H = 1$ phiên. Bảng~\ref{tab:dataset_desc} tóm tắt thống kê mô tả của toàn bộ chín chuỗi. Có thể thấy biên độ giá giữa các hàng hóa chênh lệch nhiều bậc độ lớn (từ mức trung bình 3.6835 USD/lb của đồng tới 26\,660.6 USD/tấn của thiếc), do đó việc chuẩn hóa dữ liệu theo từng cửa sổ huấn luyện là bắt buộc.
 
 \begin{table}[t]
 \centering
-\caption{Thống kê mô tả chín chuỗi hàng hóa (2.710 phiên, 13/01/2016--13/11/2026)}
+\caption{THỐNG KÊ MÔ TẢ CHÍN CHUỖI HÀNG HÓA (2.710 PHIÊN, 13/01/2016--13/11/2026)}
 \label{tab:dataset_desc}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -38,7 +38,7 @@ Lưu ý quan trọng: ở \texttt{FS03} và \texttt{FS05}, giá đồng không n
 
 \begin{table}[t]
 \centering
-\caption{Quy ước sáu bộ đặc trưng thống nhất cho toàn nhóm}
+\caption{QUY ƯỚC SÁU BỘ ĐẶC TRƯNG THỐNG NHẤT CHO TOÀN NHÓM}
 \label{tab:feature_sets}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -68,7 +68,7 @@ Mọi phân tích khám phá và kiểm định tiền mô hình đều được
 
 \begin{table*}[t]
 \centering
-\caption{Tóm tắt kiểm định thống kê tiền mô hình trên 1.951 phiên chống rò rỉ (13/01/2016--06/12/2023; $\alpha = 0.05$)}
+\caption{TÓM TẮT KIỂM ĐỊNH THỐNG KÊ TIỀN MÔ HÌNH TRÊN 1.951 PHIÊN CHỐNG RÒ RỈ (13/01/2016--06/12/2023; $\alpha = 0.05$)}
 \label{tab:eda_tests}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
