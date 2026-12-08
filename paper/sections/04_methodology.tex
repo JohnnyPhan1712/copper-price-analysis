@@ -12,9 +12,9 @@ Trên cùng bộ dữ liệu, sáu bộ đặc trưng (FS01--FS06) và giao th�
 \toprule
 \textbf{Mã} & \textbf{Phương pháp} & \textbf{Kiến trúc \& cơ chế cốt lõi (theo đúng mã nguồn đã chạy)} & \textbf{Mục tiêu} & \textbf{Seed / Giao thức} \\
 \midrule
-PP1 & SA-LSTM \& Nền & Paper SA-LSTM (39$\to$111, lr $5\times 10^{-5}$, 77.5k tham số) \& Reoptimized SA; Non-SA: LSTM/GRU (64$\to$32$\to$16$\to$1), Ridge ($L_2$) & Direct \& Residual & 1 seed holdout; 5 seed WF-63 (FS06) \\
+PP1 & SA-LSTM \& Nền & Paper SA-LSTM (39$\to$111, lr $5\times 10^{-5}$, 77.5k tham số) \& Reoptimized SA; Non-SA: LSTM/GRU (64$\to$32$\to$16$\to$1), Ridge ($L_2$) & Direct \& Residual & Holdout 1 seed (42); WF-63 5 seed (FS06) \\
 \addlinespace[3pt]
-PP2 & TPE-LSTM vs SA & Hai tầng LSTM tối ưu $(u_1, u_2, \text{lr})$ trong $[16, 96]\times[24, 160]\times[10^{-5}, 3\times 10^{-3}]$; 16 trial/15 ep trên 80/20, khóa cho 6 bối cảnh & Direct \& Residual & 5 seed (41--45), 6 bối cảnh holdout \\
+PP2 & TPE-LSTM vs SA & Hai tầng LSTM tối ưu $(u_1, u_2, \text{lr})$ trong $[16, 96]\times[24, 160]\times[10^{-5}, 3\times 10^{-3}]$; 16 trial/15 ep trên 80/20, khóa cho 6 bối cảnh & Direct \& Residual & SA và TPE: 5 seed (41--45), 6 bối cảnh \\
 \addlinespace[3pt]
 PP3 & iTransformer & Đảo trục $(22, K)\to(K, 22)$; Embed 48; 2 Encoder (4 head, $d_k=12$, FFN 96 GELU); Flatten$\to$32$\to$1; Adam $3\times 10^{-4}$ & Direct \& Residual & 5 seed, 12 bối cảnh (720 lượt/6 FS) \\
 \addlinespace[3pt]
@@ -69,7 +69,7 @@ g(\theta), & y \ge y^*,
 \end{equation}
 tương đương cực đại hóa Expected Improvement (EI) để tập trung ngân sách vào vùng siêu tham số hứa hẹn.
 
-Để đối chứng công bằng, PP2 đặt SA-LSTM và TPE-LSTM (Optuna) trên cùng không gian tìm kiếm $u_1 \in [16, 96]$, $u_2 \in [24, 160]$, $\text{lr} \in [10^{-5}, 3 \times 10^{-3}]$ với ngân sách \textbf{16 lượt thử} (15 epoch/lượt) cho từng bộ biến, mục tiêu (Direct/Residual) và seed $\{41..45\}$. Quá trình tìm kiếm chỉ chạy trên mốc 80/20 Expanding theo MSE tập validation (SA khởi tạo từ cấu hình bài báo $39, 111, 5\times 10^{-5}$). Bộ siêu tham số tốt nhất sau đó được khóa cố định để huấn luyện tối đa 100 epoch (EarlyStopping) trên cả 6 bối cảnh holdout (180 lượt/phương pháp/mục tiêu).
+Để đối chứng công bằng, PP2 đặt SA-LSTM và TPE-LSTM (Optuna) trên cùng không gian tìm kiếm $u_1 \in [16, 96]$, $u_2 \in [24, 160]$, $\text{lr} \in [10^{-5}, 3 \times 10^{-3}]$ với cùng số \textbf{16 lượt thử} (15 epoch/lượt) cho từng bộ biến, mục tiêu (Direct/Residual) và seed $\{41..45\}$. Tìm kiếm chỉ chạy trên mốc 80/20 Expanding theo MSE của 10\% validation cuối đoạn trước test; cả hai bắt đầu từ cấu hình bài báo $(39, 111, 5\times 10^{-5})$. SA dùng lịch nhiệt $T_k = \max(0.05, 0.88^k)$; TPE (Optuna \texttt{TPESampler}, gieo theo seed) dành 5 lượt đầu cho lấy mẫu ngẫu nhiên. Cùng số lượt thử không đồng nghĩa cùng chi phí tính toán, nên thời gian tìm kiếm được đo riêng (Mục V-B). Bộ siêu tham số tốt nhất được khóa trước khi chạm tập test để huấn luyện tối đa 100 epoch (EarlyStopping) trên cả 6 bối cảnh holdout (180 lượt/phương pháp/mục tiêu).
 
 \subsection{PP3: Kiến trúc Transformer đảo trục (iTransformer)}
 Thay vì coi mỗi bước thời gian là một token như Transformer truyền thống, iTransformer~\cite{liu2024itransformer} chuyển vị ma trận đầu vào $X \in \mathbb{R}^{L \times K}$ thành $X^\top \in \mathbb{R}^{K \times L}$ ($L = 22$), biến lịch sử 22 phiên của mỗi hàng hóa thành một token độc lập theo phép chiếu~(\ref{eq:it_emb}):
@@ -86,7 +86,7 @@ kèm Dropout 0.1, kết nối dư và LayerNorm, tiếp nối bởi mạng Feed-
 Để kiểm tra liệu huấn luyện lại định kỳ có khắc phục được dịch chuyển chế độ giá (regime shift), PP4 giữ nguyên kiến trúc LSTM chuẩn của bài báo gốc ($39 \to 111 \to \text{Dense}(32) \to \text{Dropout}(0.2) \to \text{Dense}(1)$, $\text{lr} = 5 \times 10^{-5}$). Thực nghiệm tách thành hai giai đoạn:
 \begin{enumerate}
     \item \textit{Sàng lọc chính sách trên tập validation (Giai đoạn 1):} Khảo sát 16 tổ hợp gồm cửa sổ trượt $W \in \{252, 504, 756\}$ và cửa sổ mở rộng Expanding, chu kỳ refit $S \in \{20, 40\}$ phiên, cùng hai chế độ cập nhật trọng số (\texttt{cold\_start} khởi tạo lại từ đầu so với \texttt{warm\_start} tinh chỉnh tiếp). Sàng lọc trên validation chọn cấu hình chuẩn $W^* = 756$, $S^* = 40$ phiên và \texttt{cold\_start}.
-    \item \textit{Kiểm định trên tập test (Giai đoạn 2):} Tại mỗi điểm cắt $t_k = t_0 + kS^*$ ($k = 0, 1, \dots$), MinMaxScaler được fit lại trên cửa sổ lịch sử hợp lệ ($[1, t_k)$ cho Expanding hoặc $[t_k - W^*, t_k)$ cho Rolling) rồi huấn luyện mới mô hình để dự báo $S^*$ phiên kế tiếp (14 lần refit ở 80/20 và 7 lần refit ở 90/10). PP4 đối chiếu đồng thời với hai mốc tĩnh (\texttt{static\_train\_only}, \texttt{static\_train\_val}) và chạy đủ 5 seed $\times$ 6 FS cho nhánh Residual ở cả 80/20 và 90/10 (120 lượt).
+    \item \textit{Kiểm định trên tập test (Giai đoạn 2):} Tại mỗi điểm cắt $t_k = t_0 + kS^*$ ($k = 0, 1, \dots$), MinMaxScaler được fit lại trên cửa sổ lịch sử hợp lệ ($[1, t_k)$ cho Expanding hoặc $[t_k - W^*, t_k)$ cho Rolling) rồi huấn luyện mới mô hình (EarlyStopping theo loss huấn luyện) để dự báo $S^*$ phiên kế tiếp (14 lần refit ở 80/20 và 7 lần refit ở 90/10). Giữa hai lần refit, trọng số giữ nguyên nhưng mỗi dự báo tại $t$ vẫn dùng cửa sổ quan sát thực tế đến $t-1$ (dự báo một bước, không đệ quy). PP4 đối chiếu đồng thời với hai mốc tĩnh (\texttt{static\_train\_only}, \texttt{static\_train\_val}) và chạy đủ 5 seed $\times$ 6 FS cho nhánh Residual ở cả 80/20 và 90/10 (120 lượt).
 \end{enumerate}
 
 \subsection{PP5: Mô hình lai cộng tính Hybrid ARIMA--GRU}
@@ -94,13 +94,13 @@ Dựa trên khung phân rã tuyến tính -- phi tuyến của Zhang~\cite{zhang
 \begin{equation}
 y_t = L_t + N_t, \label{eq:hybrid_decomp}
 \end{equation}
-trong đó $L_t$ là cấu trúc tự tương quan tuyến tính và $N_t$ là phần dư phi tuyến. Quy trình hai bước chống rò rỉ nghiêm ngặt gồm:
+trong đó $L_t$ là cấu trúc tự tương quan tuyến tính và $N_t$ là phần dư phi tuyến. Quy trình hai bước gồm:
 \begin{enumerate}
     \item \textit{Bước 1 (ARIMA đơn biến):} Thuật toán \texttt{auto\_arima}~\cite{hyndman2008auto} chọn bậc $(p, d, q)$ theo tiêu chí AIC chỉ trên chuỗi giá đồng trước điểm kiểm thử theo~(\ref{eq:arima}):
     \begin{equation}
     \phi_p(B)(1 - B)^d y_t = c + \theta_q(B)\varepsilon_t, \label{eq:arima}
     \end{equation}
-    và tạo dự báo một bước $\hat{L}_t$ chỉ dùng thông tin đến $t-1$. Chuỗi phần dư được tính là $e_t = y_t - \hat{L}_t$. Đáng chú ý, tại các mốc 80/20, 90/10 và 5 gập đầu của walk-forward, \texttt{auto\_arima} tự động chọn $\text{ARIMA}(0, 1, 0)$ (tức bước ngẫu nhiên trùng với Naive), còn ở 92.5/7.5 và 95/5 chọn $\text{ARIMA}(2, 1, 2)$.
-    \item \textit{Bước 2 (GRU học phần dư):} Mạng $\text{GRU}(64) \to \text{Dropout}(0.2) \to \text{GRU}(32) \to \text{Dropout}(0.2) \to \text{Dense}(16, \text{ReLU}) \to \text{Dense}(1)$ (Adam $\text{lr} = 10^{-3}$, batch 64, loss MSE) học ánh xạ $\hat{N}_t = g_\phi(\tilde{X}_{t-22:t-1})$ dự báo phần dư $e_t$. Với FS có đồng, cột đồng được thay bằng chuỗi phần dư $e$; với FS03 và FS05, GRU chỉ nhận biến ngoại sinh chuẩn hóa MinMax. Dự báo cuối cùng là $\hat{y}_t = \hat{L}_t + \hat{N}_t$.
+    Tham số được ước lượng một lần trên đoạn trước test (gồm cả validation), sau đó giữ cố định và lọc qua toàn chuỗi: mỗi $\hat{L}_t$ là dự báo một bước dùng giá thực tế đến $t-1$. Phần dư $e_t = y_t - \hat{L}_t$ ở đoạn huấn luyện vì vậy là phần dư dự báo một bước trong mẫu (tham số ước lượng trên chính đoạn đó), còn ở đoạn test là ngoài mẫu. Tại 80/20, 90/10 và 5 gập đầu của walk-forward, \texttt{auto\_arima} chọn $\text{ARIMA}(0, 1, 0)$ không drift, khi đó $\hat{L}_t = y_{t-1}$ trùng Naive; ở 92.5/7.5 và 95/5 chọn $\text{ARIMA}(2, 1, 2)$.
+    \item \textit{Bước 2 (GRU học phần dư):} Mạng $\text{GRU}(64) \to \text{Dropout}(0.2) \to \text{GRU}(32) \to \text{Dropout}(0.2) \to \text{Dense}(16, \text{ReLU}) \to \text{Dense}(1)$ (Adam $\text{lr} = 10^{-3}$, batch 64, loss MSE) học ánh xạ $\hat{N}_t = g_\phi(\tilde{X}_{t-22:t-1})$ dự báo phần dư $e_t$. Với FS có đồng, cột đồng được thay bằng chuỗi phần dư $e$; với FS03 và FS05, GRU chỉ nhận biến ngoại sinh chuẩn hóa MinMax. Dự báo cuối cùng là $\hat{y}_t = \hat{L}_t + \hat{N}_t$. Công thức này khác Residual~(\ref{eq:residual}) ở mốc cộng: hai cách chỉ trùng nhau khi ARIMA là $(0,1,0)$ không drift.
 \end{enumerate}
 PP5 đánh giá trên cả \textbf{holdout} (6 bối cảnh, 65 epoch, patience 9) và \textbf{walk-forward 63 phiên} đúng chuẩn PP1 (9 gập từ mốc 80\%, mỗi gập chọn lại bậc ARIMA và huấn luyện lại GRU 45 epoch, patience 7), lặp 5 seed (41--45), đối chứng với Naive, ARIMA thuần và GRU Direct.
