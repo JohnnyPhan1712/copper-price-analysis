@@ -35,36 +35,45 @@
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 
+% Macro chuẩn của IEEEtran để căn giữa hàng tác giả thứ 2 (khi có 4--5 tác giả)
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+
 \graphicspath{{figures/}}
 
 \begin{document}
 
-\title{Đánh Giá So Sánh Năm Hướng Tiếp Cận Học Sâu và Mô Hình Lai Trong Dự Báo Giá Đồng Một Phiên Kế Tiếp}
+\title{ĐÁNH GIÁ SO SÁNH NĂM HƯỚNG TIẾP CẬN\\HỌC SÂU VÀ MÔ HÌNH LAI TRONG DỰ BÁO\\GIÁ ĐỒNG MỘT PHIÊN KẾ TIẾP}
 
 \author{
 \IEEEauthorblockN{1\textsuperscript{st} Phan Ngọc Đức Huy}
 \IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+Trường ĐH CNTT, ĐHQG-HCM\\
 24520695@gm.uit.edu.vn}
 \and
 \IEEEauthorblockN{2\textsuperscript{nd} Lê Tấn Vĩ}
 \IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+Trường ĐH CNTT, ĐHQG-HCM\\
 24521985@gm.uit.edu.vn}
 \and
 \IEEEauthorblockN{3\textsuperscript{rd} Nguyễn Thành Công}
 \IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+Trường ĐH CNTT, ĐHQG-HCM\\
 24520233@gm.uit.edu.vn}
-\and
+\linebreakand
 \IEEEauthorblockN{4\textsuperscript{th} Viên Đăng Khoa}
 \IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+Trường ĐH CNTT, ĐHQG-HCM\\
 24520847@gm.uit.edu.vn}
 \and
 \IEEEauthorblockN{5\textsuperscript{th} Lê Anh Quân}
 \IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+Trường ĐH CNTT, ĐHQG-HCM\\
 24521430@gm.uit.edu.vn}
 }
 
