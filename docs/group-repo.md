@@ -11,7 +11,7 @@ Repo nhóm nộp chung: `D:\Workspace\Projects\cooper_price_prediction_project` 
 2. Trước khi viết số: đọc `reports/benchmark/`; nếu nhóm đã đổi `group_benchmark_summary/` thì chép lại trước.
 3. Trước khi thiết kế, sửa thực nghiệm: `reports/module1_experiment_report.md` và `notebooks/04_modeling/baselines/` (giao thức của Khoa).
 4. Trước khi chép bài vào `huy task/`: so định dạng file kết quả với bảng tổng hợp nhóm để gộp được.
-5. Câu hỏi kiến thức môn: `reports/slides/module1_defense_review.md`.
+5. Câu hỏi kiến thức môn: `Module1/ON_TAP_BAO_VE_IS403.md` trong repo nhóm.
 
 ## Khi có commit mới
 1. Liệt kê file đổi có trong `reports/SOURCES.csv` và file mới đáng lấy (mục 4 của `docs/conventions.md`).

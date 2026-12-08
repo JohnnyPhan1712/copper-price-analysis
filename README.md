@@ -25,14 +25,15 @@ copper-price-analysis/
 │   └── 05_evaluation/
 ├── reports/
 │   ├── <phương pháp>/            # kết quả, cùng tên với notebook
-│   ├── eda, benchmark, pipelines
+│   ├── eda, benchmark, evaluation, pipelines
 │   └── SOURCES.csv               # nguồn gốc từng file: repo nhóm, commit, SHA-256
+├── paper/                        # báo cáo LaTeX (IEEE 2 cột, tiếng Việt)
 ├── tests/
 └── docs/methods/                 # phương pháp, giao thức, kết quả
 ```
 Phương pháp và kết quả: `docs/methods/`.
 
 ## Luồng làm việc
-Dữ liệu gốc → `02` ghép → `03` EDA và kiểm định → `04` huấn luyện từng phương pháp (Kaggle, Colab) → `05` đánh giá → `reports/benchmark` → báo cáo, slide.
+Dữ liệu gốc → `02` ghép → `03` EDA và kiểm định → `04` huấn luyện từng phương pháp (Kaggle, Colab) → `05` đánh giá → `reports/benchmark` & `reports/evaluation/grouped_comparison` → `paper/` (báo cáo LaTeX).
 
 Trọng số mô hình và bản nháp nằm ở repo nhóm.

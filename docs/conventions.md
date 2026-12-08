@@ -9,7 +9,8 @@
 | `data/processed/` | Bản ghép `dataset_9_commodities_daily.csv` (dữ liệu chính) và bảng kiểm tra |
 | `notebooks/NN_<bước>/` | Notebook theo bước CRISP-DM; bước 04 chia theo phương pháp |
 | `reports/<phương pháp>/` | Kết quả của phương pháp, trùng tên thư mục notebook |
-| `reports/{eda,evaluation,benchmark,pipelines,slides}/` | Kết quả chung của nhóm |
+| `reports/{eda,evaluation,benchmark,pipelines}/` | Kết quả chung và phân tích tổng hợp (`evaluation/grouped_comparison/`) |
+| `paper/` | Mã nguồn báo cáo LaTeX (`main.tex`, `sections/`, `figures/`, `references.bib`, PDF) |
 | `tests/` | Kiểm thử chạy được trên máy |
 | `docs/` | Tài liệu (mục lục ở `AGENTS.md`) |
 
@@ -27,7 +28,7 @@ Dùng đúng các mã này ở notebook, kết quả và tài liệu, không t�
 
 ## 3. Đặt tên
 1. Tên tiếng Anh, chữ thường, không dấu, không khoảng trắng.
-2. Code, dữ liệu, notebook và mọi thứ trong `reports/`, `tests/`: `snake_case`. Trong `docs/`: `kebab-case`.
+2. Code, dữ liệu, notebook và mọi thứ trong `reports/`, `paper/`, `tests/`: `snake_case`. Trong `docs/`: `kebab-case`.
 3. Notebook: `NN_<phương pháp hoặc việc>[_<bộ biến>].ipynb`, `NN` là số bước: 02 chuẩn bị dữ liệu, 03 EDA, 04 mô hình, 05 đánh giá.
 4. Đặt tên theo nội dung, không theo người, mã task hay `final`, `v2`, `new`. Ngoại lệ: `v20`…`v25` là mã lần chạy của Khoa (`reports/module1_experiment_report.md` dẫn theo mã này).
 5. Ngày trong tên: `YYYY-MM-DD`.

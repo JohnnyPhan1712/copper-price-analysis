@@ -5,12 +5,9 @@
 - **Mốc commit repo nhóm đã đọc và chép:** `430d395` (01/12/2026, Vĩ cập nhật iTransformer 5 seed). Phiên sau chỉ xem commit mới hơn.
 
 ## Việc tiếp theo
-1. Slide: đã rà và sửa 22 số trang, chờ người dùng quyết nội dung (`docs/plans/2026-11-29-complete-slides.md`).
-2. Bản nộp: đã lọc, push `ef11dc0` (606 file, giữ lịch sử; 122 file bỏ theo dõi còn trên máy và xem được ở `c5531ac`). Đã chép thêm notebook V21, V22 (đã push `11e4a39`). Theo ý người dùng ("thà đủ còn hơn bỏ xót"): đã chép thêm 1.012 file từ `7531c52` (notebook V20–V26, dự đoán, loss, HTML của Khoa, script Vĩ) và viết `requirements.txt`; 1.613 hash `SOURCES.csv` khớp, test 4/4; **đã commit và push `66fc45a`** (2026-12-01, repo đang công khai); sau đó bỏ khối gitignore, đưa cả `docs/`, `AGENTS.md` lên để làm trên cloud. Vẫn bỏ: 720 `.keras`, `scalers.npz`, zip, ảnh trùng.
-3. Nộp thầy (đã xong ngày 01/12): bản sao Canva `DAHcTL4zODY` và sửa 8 chỗ chữ Slide 20–22 trên bản gốc nhóm `DAHcMiyh71M` (file zip/PDF nộp thầy cũ trong `docs/submission/` và bản ghi chú slide đã dọn khỏi repo, còn trong lịch sử git).
-   - Script dựng ảnh Slide 21–22 và xuất PDF ôn nằm ở `reports/slides/hybrid_arima_gru/` (README trong đó); ảnh dựng lại trùng từng điểm ảnh bản đang trên Canva.
-4. Góp ý của thầy (ghi âm 2026-12-01): TPE có tốt hơn SA không, vì sao Holm, hạn chế ghép 24 cấu hình; tách bảng theo từng đề xuất. Đã làm Google Docs tổng hợp cho nhóm (id `1EXtcEEUv15bxMd1mjdDRaLi10E9MENNHI2iU8s3jdbU`) và báo cáo Word có bảng, hình tách nhóm ở `reports/evaluation/grouped_comparison/`. Chờ nhóm: đính chính câu "4/6 hay 5/6", cập nhật slide 22–24, chốt phân công.
-5. Báo cáo LaTeX (mục tiêu hiện tại — 2026-12-08): đã kiểm tra đối chiếu repo nhóm (`430d395`, 1.667/1.667 file khớp), tham khảo 2 mẫu bài báo IEEE 2 cột, tinh chỉnh quy tắc `docs/notes/` và chuẩn bị chốt phương án viết báo cáo LaTeX.
+1. Báo cáo LaTeX (`paper/` — 2026-12-08): **đã hoàn thành bản đầy đủ 13 trang** theo chuẩn IEEE 2 cột (`IEEEtran`, tiếng Việt, `xelatex` + `bibtex`) gồm 6 mục chính, 12 bảng, 9 hình chọn lọc và 21 tài liệu tham khảo (`paper/main.tex`, `paper/sections/01_intro.tex`–`06_conclusion.tex`, `paper/references.bib`, `paper/main.pdf`). Kiểm tra tự động **206/206** mốc số liệu khớp 100% với CSV nguồn trong `reports/` (bản iTransformer mới `430d395` + `reports/evaluation/grouped_comparison/` + EDA chống rò rỉ 1.951 phiên + Walk-Forward 5 seed), 0 lỗi biên dịch, 0 cảnh báo `Overfull \hbox`, đã rà trực quan toàn bộ 13 trang. Chờ người dùng đọc duyệt và quyết định push GitHub.
+2. Góp ý của thầy (ghi âm 2026-12-01): TPE có tốt hơn SA không, vì sao Holm, hạn chế ghép 24 cấu hình; tách bảng theo từng đề xuất. Đã làm Google Docs tổng hợp cho nhóm (id `1EXtcEEUv15bxMd1mjdDRaLi10E9MENNHI2iU8s3jdbU`) và báo cáo Word + bảng/hình tách nhóm ở `reports/evaluation/grouped_comparison/`.
+3. Bản nộp code (đã xong 2026-12-01): đã chép đủ nguồn chính thức, notebook V20–V26, dự đoán, HTML của Khoa, script Vĩ; 1.665 hash `SOURCES.csv` khớp, test 4/4. Vẫn bỏ: 720 `.keras`, `scalers.npz`, zip, ảnh trùng.
 
 ## Tồn đọng (báo nhóm, không tự sửa)
 **Nên báo (ảnh hưởng slide, báo cáo):**
@@ -27,4 +24,3 @@
 
 ## Ghi chú
 - Kiểm thử: `python tests/test_walk_forward_lstm.py` (4 test, chỉ kiểm cấu trúc và dữ liệu, không train).
-- `reports/slides/presentation_skeleton.pptx` là khung trước bản Canva.

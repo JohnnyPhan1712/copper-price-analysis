@@ -1,0 +1,22 @@
+\section{Hạn chế và Kết luận}
+
+\subsection{Các hạn chế của nghiên cứu}
+Để đảm bảo tính trung thực khoa học và định hướng cải tiến sau đồ án, chúng tôi ghi nhận năm giới hạn chính:
+\begin{enumerate}
+    \item \textit{Bất cân xứng nhỏ về giao thức giữa các thành viên:} Bộ nền Non-SA holdout của PP1 (LSTM, GRU, Ridge) chỉ chạy trên 1 seed (seed 42), trong khi PP2, PP3, PP5 và PP4 multi-seed chạy 5 seed; ngoài ra chu kỳ huấn luyện lại Walk-Forward của PP4 là 40 phiên còn của PP1 và PP5 là 63 phiên. Mọi so sánh trong bài đều ghi rõ số seed và tách riêng hai giao thức.
+    \item \textit{Đặc điểm dữ liệu gốc:} Do ghép giao ngày của chín nguồn Investing.com, chuỗi thời gian còn ba khoảng trống 19, 28 và 66 ngày dương lịch, đồng thời chưa kiểm chứng độ lệch múi giờ đóng cửa giữa các sàn giao dịch hàng hóa quốc tế.
+    \item \textit{Cấu trúc lồng nhau của bốn tập kiểm thử:} Các mốc 80/20, 90/10, 92.5/7.5 và 95/5 cùng kết thúc ngày 13/11/2026 nên không tạo thành bốn bằng chứng thống kê độc lập.
+    \item \textit{Phạm vi biến giải thích và tầm dự báo:} Nghiên cứu mới dùng giá hàng hóa hàng ngày cho tầm dự báo 1 phiên kế tiếp ($H=1$). Như Bastianin và cộng sự \cite{bastianin2025realtime} chỉ ra, dự báo giá kim loại ngắn hạn rất khó vượt bước ngẫu nhiên nếu thiếu các biến cơ bản về cung--cầu thực (tồn kho LME/COMEX, chỉ số sản xuất PMI, tỷ giá) hoặc ở tầm dự báo trung hạn (tuần/tháng).
+    \item \textit{Tiêu chí kinh tế thực tế:} Các mô hình mới đánh giá theo sai số điểm (MAE, RMSE, MAPE, $R^2$, DA), chưa kiểm định mô phỏng giao dịch có tính phí, trượt giá và tỷ số Sharpe.
+\end{enumerate}
+
+\subsection{Kết luận và hướng phát triển}
+Qua quá trình hệ thống hóa và kiểm định chống rò rỉ trên 2.710 phiên giao dịch giá đồng (2016--2026) với năm hướng tiếp cận học sâu và mô hình lai, nghiên cứu rút ra bốn kết luận chính:
+\begin{enumerate}
+    \item \textbf{Biểu diễn mục tiêu (Residual so với Direct) quan trọng hơn nhiều so với thay đổi kiến trúc hay bộ tối ưu:} Chuyển sang học phần dư $\Delta y_t$ giảm MAE từ 73\% đến 94.5\% ở toàn bộ tám nhóm mô hình (100\% cặp kiểm định thắng), khắc phục hoàn toàn hiện tượng mất khả năng ngoại suy của mạng học sâu khi giá đồng lập đỉnh lịch sử mới.
+    \item \textbf{Tối ưu siêu tham số TPE không vượt SA một cách tổng quát:} Dù TPE giảm sâu MSE trên tập validation ở nhánh Direct (26/30 lượt), ưu thế này không giữ được trên tập kiểm thử ngoài mẫu; ở nhánh Residual, SA thậm chí nhỉnh hơn nhẹ trên 180 lượt ($p = 0.0132$), còn TPE chỉ thắng rõ trên bộ \texttt{FS02}.
+    \item \textbf{Giá đồng hàng ngày sát bước ngẫu nhiên và mốc Naive rất khó bị đánh bại:} Trên cả 36 cấu hình holdout lẫn các giao thức Walk-Forward 40 và 63 phiên, mọi mô hình Residual đều bám sát mốc Naive (0.07469 USD/lb trên 36 cấu hình; 0.07708 ở 90/10) mà không tạo ra cải thiện ổn định có ý nghĩa thống kê, với độ chính xác hướng biến động quanh 50\%. Trong nhóm các mô hình 5 seed holdout, iTransformer đạt MAE trung bình tốt nhất (0.07763), còn bộ đơn biến \texttt{FS01} và chiến lược Expanding cho độ ổn định cao nhất.
+    \item \textbf{Tính chặt chẽ thống kê khi so sánh đa mô hình:} Áp dụng hiệu chỉnh Holm--Bonferroni, kiểm định theo ngày DM-HAC và tách kết luận theo từng trục (thay vì gộp ép các tập test lồng nhau) là cần thiết để tránh phát hiện giả.
+\end{enumerate}
+
+Hướng phát triển tiếp theo của nhóm gồm: mở rộng tầm dự báo đa bước ($H \in \{5, 10, 22\}$ phiên), bổ sung các biến cơ bản ngành kim loại (tồn kho LME, chỉ số PMI Trung Quốc/toàn cầu, chênh lệch giá kỳ hạn -- giao ngay), xây dựng khung dự báo xác suất (khoảng tin cậy định lượng rủi ro) và đánh giá trực tiếp trên chiến lược phòng ngừa rủi ro có tính chi phí giao dịch.

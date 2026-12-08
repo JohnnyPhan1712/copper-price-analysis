@@ -1,0 +1,92 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+% --- XeLaTeX Vietnamese Unicode & IEEE Times Typography ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.88]{Consolas}
+
+% Tránh ngắt từ đơn tiếng Việt bằng dấu gạch nối trong bố cục 2 cột
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
+
+% --- Toán học, bảng biểu, hình ảnh, trích dẫn ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+% --- Việt hóa nhãn chuẩn IEEEtran ---
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\renewcommand{\refname}{Tài liệu tham khảo}
+
+% Chỉnh khoảng cách bảng/hình hợp lý trong bố cục 2 cột
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Đánh Giá So Sánh Năm Hướng Tiếp Cận Học Sâu và Mô Hình Lai Trong Dự Báo Giá Đồng Một Phiên Kế Tiếp}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Phan Ngọc Đức Huy}
+\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
+\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+24520695@gm.uit.edu.vn}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Lê Tấn Vĩ}
+\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
+\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+24521985@gm.uit.edu.vn}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Nguyễn Thành Công}
+\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
+\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+24520233@gm.uit.edu.vn}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Viên Đăng Khoa}
+\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
+\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+24520847@gm.uit.edu.vn}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Lê Anh Quân}
+\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
+\textit{Trường ĐH CNTT, ĐHQG-HCM}\\
+24521430@gm.uit.edu.vn}
+}
+
+\maketitle
+
+\begin{abstract}
+Dự báo giá đồng hàng ngày là bài toán thách thức do tính không dừng, biến động thay đổi theo chế độ thị trường và xu hướng sát bước ngẫu nhiên. Kế thừa và kiểm chứng lại nghiên cứu SA-LSTM của Chen và cộng sự (2023), đồ án này xây dựng một khung thực nghiệm chống rò rỉ thống nhất trên 2.710 phiên giao dịch (13/01/2016--13/11/2026) gồm chín hàng hóa, sáu bộ đặc trưng (FS01--FS06), bốn mốc chia theo thời gian và ba chiến lược huấn luyện (Expanding, Rolling 756 và Recency-Weighted). Chúng tôi đối chiếu có kiểm soát năm hướng tiếp cận: (1) SA-LSTM và các mô hình nền LSTM, GRU, Ridge; (2) tối ưu siêu tham số bằng Tree-structured Parzen Estimator (TPE-LSTM) đối chứng công bằng với SA-LSTM; (3) kiến trúc Transformer đảo trục (iTransformer); (4) Walk-Forward LSTM huấn luyện lại định kỳ; và (5) mô hình lai Hybrid ARIMA--GRU. Mọi dự báo từng ngày được gom về một quy trình đánh giá chung (MAE, RMSE, MAPE, $R^2$, DA) cùng kiểm định Diebold--Mariano (HAC Newey--West) và Wilcoxon có hiệu chỉnh Holm--Bonferroni so với mốc bắt buộc Naive ($\hat{y}_t = y_{t-1}$). Kết quả cho thấy ba phát hiện cốt lõi: thứ nhất, chuyển mục tiêu học từ dự báo mức giá trực tiếp (Direct) sang học phần dư chênh lệch (Residual) là yếu tố quyết định nhất, giảm MAE từ 4,7 đến 18,3 lần ở mọi kiến trúc (100\% cặp kiểm định thắng với $p_{\text{Holm}} \le 2.19 \times 10^{-30}$ cho các mô hình 5 seed); thứ hai, tối ưu siêu tham số TPE thắng SA rõ trên tập validation (26/30 lượt Direct) nhưng không chuyển thành ưu thế tổng quát trên tập test (ở nhánh Residual, SA nhỉnh hơn nhẹ trên 180 lượt với $p = 0.0132$ nhưng độ chênh MAE chỉ 0.00014 USD/lb); thứ ba, ở nhánh Residual trên 36 cấu hình chung, mọi mô hình đều bám sát và không vượt mốc Naive (MAE 0.07469 USD/lb) một cách ổn định, trong đó bộ đơn biến chỉ gồm giá đồng (FS01) ổn định hơn các bộ bổ sung biến ngoại sinh. Nghiên cứu đồng thời phân tích rõ vai trò của hiệu chỉnh Holm và hệ quả của việc các tập test bị lồng nhau khi so sánh mô hình chuỗi thời gian.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Dự báo giá đồng, chuỗi thời gian tài chính, học phần dư, SA-LSTM, TPE-LSTM, iTransformer, Walk-Forward LSTM, Hybrid ARIMA--GRU, Diebold--Mariano.
+\end{IEEEkeywords}
+
+\input{sections/01_intro}
+\input{sections/02_related_work}
+\input{sections/03_data_protocol}
+\input{sections/04_methodology}
+\input{sections/05_results_discussion}
+\input{sections/06_conclusion}
+
+\IEEEtriggeratref{9}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

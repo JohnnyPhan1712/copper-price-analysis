@@ -33,6 +33,8 @@ Chỉ ghi quyết định **chung**. Quyết định của một phương pháp 
 | 2026-11-29 | Hỏi người dùng từng câu, kèm đề xuất và lựa chọn | Người dùng muốn trả lời nhanh | Gửi nhiều câu hỏi một lúc |
 | 2026-11-29 | Báo cáo chuyển vào `docs/notes/reports/`, chương đánh số `01-`…`07-`, README ở cuối; agent chỉ đọc, ghi khi người dùng đề cập (thay việc tự cập nhật .md theo tiến độ) | Người dùng chốt, giống Kairo | Để ở `docs/` và agent tự cập nhật |
 | 2026-12-01 | Bỏ khối gitignore "Không phải sản phẩm nộp": đưa `AGENTS.md`, `CLAUDE.md`, `docs/` và vài file `reports/` lên GitHub | Người dùng chuyển sang làm trên cloud, cần đủ ngữ cảnh | Giữ trên máy như commit `ef11dc0` |
+| 2026-12-08 | Báo cáo đồ án viết bằng LaTeX theo mẫu IEEE 2 cột (`IEEEtran`), tiếng Việt, đặt tại `paper/` ở thư mục gốc; xóa `reports/slides/` và kế hoạch slide cũ | Tách bạch nguyên liệu thực nghiệm (`reports/`) với thành phẩm báo cáo (`paper/`); đã xong giai đoạn slide | Đặt báo cáo trong `reports/paper/` hoặc viết Word 1 cột |
+| 2026-12-08 | Nguồn số liệu chính cho báo cáo LaTeX dùng bộ mới nhất sau commit `430d395` và bảng tách nhóm `reports/evaluation/grouped_comparison/`, kết hợp CSV nguồn EDA, PP1, Walk-Forward | Khớp kết quả iTransformer chạy lại mới nhất và trả lời trực tiếp góp ý của thầy ngày 01/12 | Bám `reports/benchmark/` cũ (số iTransformer trước `430d395`) |
 
 ## Sửa lỗi agent
 | Ngày | Sai | Đúng |
