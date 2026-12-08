@@ -8,7 +8,6 @@ Trạng thái: **ý tưởng** (lời người dùng + câu hỏi cần chốt) 
 - Xong bước nào đánh dấu `[x]` ngay; cuối phiên cập nhật cả file này lẫn `progress.md`.
 - Quyết định chốt trong lúc làm ghi vào file phương pháp hoặc `docs/decision.md`.
 - Xong: tóm tắt vào `progress.md`, xóa file kế hoạch (xem lại: `git log -- docs/plans/`).
-- Task cũ t001–t003 (đã xong) lưu ở `docs/notes/archived/tasks/`.
 
 ## Mẫu
 ```markdown

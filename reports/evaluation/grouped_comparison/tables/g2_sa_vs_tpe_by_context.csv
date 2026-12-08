@@ -1,0 +1,13 @@
+objective,ratio,scheme,fs_wins
+direct,0.8,expanding,3
+direct,0.9,expanding,2
+direct,0.9,recency_weighted,4
+direct,0.9,rolling_756,5
+direct,0.925,expanding,2
+direct,0.95,expanding,3
+residual,0.8,expanding,1
+residual,0.9,expanding,1
+residual,0.9,recency_weighted,1
+residual,0.9,rolling_756,2
+residual,0.925,expanding,2
+residual,0.95,expanding,2

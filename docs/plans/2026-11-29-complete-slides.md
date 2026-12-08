@@ -14,7 +14,6 @@
 ## Nguồn dùng khi làm
 - Số liệu: `docs/methods/`, `reports/benchmark/`. Sơ đồ: `reports/pipelines/`.
 - Lời thuyết trình, ôn bảo vệ của Khoa: `reports/slides/`.
-- Dàn ý 27 slide: `docs/notes/CAU_TRUC_SLIDE_THUYET_TRINH.md` (kho của người dùng, đọc khi được nhắc).
 - Điểm lệch cần tránh lặp lại trên slide: mục Tồn đọng của `docs/progress.md`.
 
 ## Kết quả rà slide 2026-11-29 (26 trang, chờ người dùng quyết nội dung)

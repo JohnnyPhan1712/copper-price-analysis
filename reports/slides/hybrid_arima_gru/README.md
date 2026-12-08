@@ -3,8 +3,10 @@
 | File | Việc |
 |---|---|
 | `render_slides_21_22.py` | Dựng ảnh thân Slide 21–22 từ `reports/hybrid_arima_gru/*.csv` |
-| `build_pdf.py` | Xuất hai file `.md` bên dưới ra PDF có ảnh slide |
+| `build_pdf.py` | Xuất bốn file `.md` bên dưới ra PDF có ảnh slide |
 | `script_slides_20_22.md` | Lời thuyết trình |
+| `script_short_slides_20_22.md` | Lời thuyết trình bản gọn |
+| `script_mini_slides_20_22.md` | Lời thuyết trình bản siêu gọn |
 | `study_guide.md` | Tài liệu ôn và ngữ cảnh cho chat |
 | `slide20.png`, `slide21.png`, `slide22.png` | Ảnh slide chèn vào PDF |
 

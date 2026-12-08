@@ -14,8 +14,8 @@
 - Mọi con số trong báo cáo, slide, `docs/methods/` phải dẫn được về một file trong `reports/`. Không có file thì ghi `[chưa có]`, không đoán.
 - Nguồn tin khi mâu thuẫn: tài liệu của Khoa, rồi `reports/benchmark/`, rồi bài từng người; lệch nhau thì báo người dùng, không tự chọn.
 - Tự ghi rồi báo tóm tắt: `docs/progress.md`, `docs/decision.md`, `docs/methods/`, `docs/plans/`.
-- Hỏi trước khi sửa: `AGENTS.md`, `docs/conventions.md`, `docs/group-repo.md`, cấu trúc thư mục, `docs/notes/` (gồm báo cáo Word).
-- Git: remote `origin` là repo riêng tư của Huy, `JohnnyPhan1712/copper-price-analysis`. Kế hoạch đã duyệt thì tự kiểm rồi commit; việc khác hỏi trước khi commit. Chỉ push khi người dùng bảo.
+- Hỏi trước khi sửa: `AGENTS.md`, `docs/conventions.md`, `docs/group-repo.md`, cấu trúc thư mục.
+- Git: remote `origin` là repo riêng tư của Huy, `JohnnyPhan1712/copper-price-analysis`. Kế hoạch đã duyệt thì tự kiểm rồi commit; việc khác hỏi trước khi commit. Thay đổi trong `docs/notes/` luôn commit, push chung. Chỉ push khi người dùng bảo.
 - Chỗ thiếu thông tin: hỏi từng câu, kèm đề xuất và lựa chọn.
 
 ## Agent phụ (Claude Code, được tự gọi không cần hỏi; agent ECC)
@@ -29,15 +29,13 @@
 - Phương pháp, giao thức, kết quả (đọc file của phương pháp sắp làm): `docs/methods/README.md`
 - Cấu trúc, đặt tên, notebook, dữ liệu: `docs/conventions.md`
 - Quyết định chung, sửa lỗi agent: `docs/decision.md`
-- Thông tin môn, nhóm, khung báo cáo, link slide: `docs/project-is403.md`
 - Việc lớn: `docs/plans/README.md` · Repo nhóm: `docs/group-repo.md`
-- Bài báo gốc, bài giảng, đồ án mẫu: `docs/references/`
-- Báo cáo đồ án (Word, các chương `.md`): `docs/notes/reports/`, cách làm ở README trong đó; như mọi thứ trong `docs/notes/`, chỉ đọc, ghi khi người dùng đề cập báo cáo
-- `docs/notes/`: kho của người dùng; chỉ đọc khi được nhắc tên hoặc chủ đề (đường dẫn trong file khác không tính), chỉ ghi khi được bảo
+- Bài báo gốc và tài liệu tham khảo: `docs/references/`
+- `docs/notes/`: kho tài liệu người dùng tự thêm; agent không quan tâm, không đọc hay cập nhật trừ khi được yêu cầu rõ; khi commit/push luôn đưa theo chung.
 
 ## Cách vận hành bộ nhớ
 - Đầu phiên: đọc file này, rồi `docs/progress.md`.
 - Cuối phiên hoặc khi người dùng báo dừng: cập nhật `docs/progress.md` và kế hoạch đang làm, ghi quyết định mới vào file phương pháp hoặc `docs/decision.md`, rồi tóm tắt bàn giao.
 - Người dùng sửa agent: thêm dòng vào bảng Sửa lỗi agent trong `docs/decision.md`. Nhắc lại lần thứ hai: đề xuất một dòng thêm vào file này.
 - Dọn bộ nhớ: lập danh sách gộp, xóa, link hỏng rồi chờ đồng ý. Tài liệu lỗi thời thì xóa hẳn (git còn lịch sử).
-- File lạ người dùng thêm vào `docs/`: hỏi mục đích, không tự xóa hay di chuyển. Giữ file này dưới 50 dòng.
+- File lạ người dùng thêm vào `docs/` (trừ `docs/notes/`): hỏi mục đích, không tự xóa hay di chuyển. Giữ file này dưới 50 dòng.

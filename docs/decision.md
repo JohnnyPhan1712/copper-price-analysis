@@ -26,7 +26,7 @@ Chỉ ghi quyết định **chung**. Quyết định của một phương pháp 
 | Ngày | Quyết định | Lý do | Đã loại |
 |---|---|---|---|
 | 2026-11-19 | Bốn mô hình trong khung chương 4 chỉ để sẵn; đổi đề mục theo mô hình nhóm chạy, đề xuất rồi chờ đồng ý | Người dùng xác nhận | Chạy đủ 4 mô hình khung |
-| 2026-11-27 | `docs/notes/` là kho của người dùng: chỉ đọc khi được nhắc, chỉ ghi khi được bảo | Tách khỏi bộ nhớ làm việc của agent | Để lẫn tài liệu agent |
+| 2026-12-08 | `docs/notes/` là kho tài liệu người dùng tự thêm: agent không quan tâm, không cập nhật (trừ khi người dùng yêu cầu đọc/sửa); khi commit/push thì đưa theo chung; xóa `docs/notes/index.md` (thay quyết định ngày 2026-11-27) | Người dùng chốt để tự quản lý kho ghi chú thoải mái | Duy trì mục lục `index.md` và hỏi về thay đổi trong `notes/` |
 | 2026-11-29 | Áp dụng ECC theo Kairo: `progress.md`, `plans/`, đặc tả sống `methods/`, `conventions.md`; bỏ `docs/rules/`, `docs/tasks/`, `docs/README.md` (quy tắc đặt cạnh chỗ áp dụng) | Một nguồn quy tắc, đọc đúng file cần | Giữ `docs/rules/` |
 | 2026-11-29 | Agent tự ghi bộ nhớ rồi báo; hỏi trước khi sửa quy tắc, cấu trúc, báo cáo Word, `notes/` (thay quy tắc hỏi mọi thay đổi) | Đỡ duyệt lẻ | Tự chủ hoàn toàn; hỏi mọi thay đổi |
 | 2026-11-29 | Tài liệu lỗi thời thì xóa; `docs/notes/archived/` chỉ giữ tư liệu còn đúng (thay quy tắc "không xóa") | Đã có git | Chuyển hết vào archived |
