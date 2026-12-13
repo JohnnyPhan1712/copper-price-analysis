@@ -18,22 +18,32 @@
 ## Cấu trúc
 ```text
 copper-price-analysis/
-├── data/raw, data/processed      # 9 CSV gốc, bản ghép
-├── notebooks/
-│   ├── 02_data_preparation/  03_eda/
-│   ├── 04_modeling/{sa_lstm,baselines,tpe_lstm,itransformer,walk_forward_lstm,hybrid_arima_gru}/
-│   └── 05_evaluation/
-├── reports/
-│   ├── <phương pháp>/            # kết quả, cùng tên với notebook
-│   ├── eda, benchmark, evaluation, pipelines
-│   └── SOURCES.csv               # nguồn gốc từng file: repo nhóm, commit, SHA-256
-├── paper/                        # báo cáo LaTeX (IEEE 2 cột, tiếng Việt)
-├── tests/
-└── docs/methods/                 # phương pháp, giao thức, kết quả
+├── data/                         # mã nguồn: 9 CSV gốc (raw/) và bản ghép (processed/)
+├── notebooks/                    # mã nguồn thực nghiệm theo bước CRISP-DM (02..05)
+├── reports/                      # kết quả thực nghiệm, SOURCES.csv, evaluation/
+├── tests/                        # kiểm thử (test_walk_forward_lstm.py) và verify_repo.py
+├── paper/                        # sản phẩm nộp: báo cáo LaTeX IEEE 2 cột (tiếng Việt)
+├── .claude/skills/               # skill dự án (verify-project, sync-group-repo)
+└── docs/
+    ├── agent/                    # tài liệu agent (progress, decisions, methods, plans)
+    ├── inputs/                   # tài liệu đầu vào ban đầu (base-paper, lectures, samples, templates)
+    └── notes/                    # kho ghi chú cá nhân
 ```
-Phương pháp và kết quả: `docs/methods/`.
+
+Đặc tả phương pháp và giao thức: `docs/agent/methods/`.
 
 ## Luồng làm việc
-Dữ liệu gốc → `02` ghép → `03` EDA và kiểm định → `04` huấn luyện từng phương pháp (Kaggle, Colab) → `05` đánh giá → `reports/benchmark` & `reports/evaluation/grouped_comparison` → `paper/` (báo cáo LaTeX).
+Dữ liệu gốc → `02` ghép → `03` EDA và kiểm định → `04` huấn luyện từng phương pháp (Kaggle, Colab) → `05` đánh giá → `reports/benchmark` và `reports/evaluation/grouped_comparison` → `paper/` (báo cáo LaTeX).
+
+Kiểm tra nhanh toàn dự án:
+```powershell
+python tests/verify_repo.py
+```
+
+Thiết lập dùng chung skill trên máy mới cho Antigravity và Codex (PowerShell, không cần quyền admin):
+```powershell
+New-Item -ItemType Directory -Force .agents | Out-Null
+New-Item -ItemType Junction -Path .agents\skills -Target .claude\skills
+```
 
 Trọng số mô hình và bản nháp nằm ở repo nhóm.

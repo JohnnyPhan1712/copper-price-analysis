@@ -41,6 +41,7 @@ notebooks/.ipynb_checkpoints/
 
 
 .playwright-mcp/
+.agents/
 
 # LaTeX build artifacts
 paper/*.aux
