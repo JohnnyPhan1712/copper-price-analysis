@@ -1,4 +1,4 @@
-\section{GIỚI THIỆU}
+\section{Giới thiệu}\label{sec:intro}
 
 Đồng (Copper) là kim loại công nghiệp nền tảng trong sản xuất điện năng, xây dựng, giao thông và chuyển dịch sang năng lượng tái tạo, xe điện. Nhu cầu đồng toàn cầu được ước tính tăng từ 275\% đến 350\% vào năm 2050 so với năm 2010, tùy kịch bản~\cite{elshkaki2016copper}. Biến động giá đồng tác động trực tiếp đến cán cân xuất nhập khẩu của các quốc gia khai khoáng, chi phí đầu vào doanh nghiệp và chiến lược phòng ngừa rủi ro hợp đồng tương lai~\cite{chen2023copper}. Vì vậy, xây dựng mô hình định lượng dự báo giá đồng ngắn hạn đáng tin cậy là bài toán thực tiễn trong phân tích dữ liệu kinh doanh.
 
@@ -9,7 +9,7 @@ Trong nhóm phương pháp học sâu, mạng hồi tiếp Long Short-Term Memor
     \item \textit{Bỏ qua lịch sử giá đồng và thiếu đối chứng đa kiến trúc:} Bài báo gốc chỉ dùng ba biến ngoại sinh (WTI, vàng, bạc) mà không kiểm tra vai trò lịch sử giá đồng, đồng thời thiếu đối chứng có kiểm soát giữa các bộ tối ưu siêu tham số, Transformer, huấn luyện cập nhật theo thời gian và mô hình lai tuyến tính -- phi tuyến.
 \end{itemize}
 
-Để giải quyết ba khoảng trống trên, nhóm nghiên cứu thiết kế khung thực nghiệm chống rò rỉ trên 2\,710 quan sát ngày sau khi ghép chín chuỗi (13/01/2016--13/11/2026). Khung này đồng bộ sáu bộ đặc trưng (FS01--FS06), bốn tỷ lệ chia theo thời gian và ba chiến lược sử dụng dữ liệu huấn luyện cho năm hướng tiếp cận:
+Để giải quyết ba khoảng trống trên, nhóm nghiên cứu thiết kế khung thực nghiệm chống rò rỉ tách tập và chuẩn hóa trên 2\,710 quan sát ngày sau khi ghép chín chuỗi (13/01/2016--13/11/2026). Khung này đồng bộ sáu bộ đặc trưng (FS01--FS06), bốn tỷ lệ chia theo thời gian và ba chiến lược sử dụng dữ liệu huấn luyện cho năm hướng tiếp cận:
 \begin{enumerate}
     \item \textbf{PP1 -- SA-LSTM và các mô hình nền:} Tái hiện và kiểm định SA-LSTM, đối chiếu với LSTM, Gated Recurrent Unit (GRU) trên hai nhánh Direct/Residual và hồi quy tuyến tính có điều chuẩn Ridge Residual.
     \item \textbf{PP2 -- TPE-LSTM đối chứng SA-LSTM:} Thay thuật toán tối ưu siêu tham số Simulated Annealing (SA) bằng Tree-structured Parzen Estimator (TPE) dưới cùng ngân sách 16 lượt thử và không gian tìm kiếm.
@@ -20,4 +20,4 @@ Trong nhóm phương pháp học sâu, mạng hồi tiếp Long Short-Term Memor
 
 Khác với cách xếp hạng theo một cấu hình tốt nhất trên tập kiểm thử, toàn bộ dự báo từng ngày của năm phương pháp (bao gồm bản đầy đủ 5 seed của iTransformer) được tập hợp và tính lại bằng cùng bộ công thức đánh giá. Hai điểm nhấn của đồ án là tối ưu siêu tham số bằng TPE (PP2) và kiến trúc mới iTransformer (PP3); Walk-Forward (PP4) và Hybrid (PP5) đóng vai trò kiểm tra độ bền và mở rộng góc nhìn. Kết quả được phân tách theo bảy câu hỏi thực nghiệm: (i) Direct so với Residual; (ii) TPE so với SA, tách validation, test và từng cửa sổ; (iii) iTransformer so với các mô hình cùng điều kiện, theo số biến và cửa sổ; (iv) các phương pháp so với mốc Naive, kể cả Walk-Forward và Hybrid; (v) đóng góp của sáu bộ đặc trưng và kiểm định nhân quả Granger; (vi) tác động của tỷ lệ chia và chiến lược huấn luyện; và (vii) vai trò của hiệu chỉnh Holm--Bonferroni cùng hạn chế của kiểm định gộp trên các cửa sổ kiểm thử lồng nhau.
 
-Bố cục bài báo gồm năm phần tiếp theo: Mục II tổng quan các công trình liên quan; Mục III trình bày dữ liệu, EDA chống rò rỉ và giao thức thực nghiệm; Mục IV mô tả năm phương pháp nghiên cứu; Mục V phân tích kết quả định lượng và thảo luận; Mục VI tổng kết các hạn chế và kết luận.
+Bố cục bài báo gồm năm phần tiếp theo: Mục~\ref{sec:related} tổng quan các công trình liên quan; Mục~\ref{sec:data} trình bày dữ liệu, EDA chống rò rỉ và giao thức thực nghiệm; Mục~\ref{sec:method} mô tả năm phương pháp nghiên cứu; Mục~\ref{sec:results} phân tích kết quả định lượng và thảo luận; Mục~\ref{sec:conclusion} tổng kết các hạn chế và kết luận.

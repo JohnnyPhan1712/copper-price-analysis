@@ -29,6 +29,7 @@ def date_gaps() -> pd.DataFrame:
     df = pd.read_csv(ROOT / "data/processed/dataset_9_commodities_daily.csv", encoding="utf-8-sig", parse_dates=["Date"])
     dates = df["Date"]
     gap = dates.diff().dt.days
+    abs_dy = df["Copper"].diff().abs()
     rows = []
     for i in gap[gap >= 6].index:
         a, b = dates[i - 1], dates[i]
@@ -36,13 +37,29 @@ def date_gaps() -> pd.DataFrame:
         row = {"row": i, "date_before": a.date(), "date_after": b.date(), "gap_days": int(gap[i]),
                "copper_sessions_missing": len(cu),
                "recoverable_with_fs_series_only": sum(all(d in raw[n] for n in FS_SERIES) for d in cu),
+               "abs_dy_after_gap": round(float(abs_dy.loc[i]), 5),
                "before_eda_end": b <= EDA_END}
         row.update({f"missing_{n}": sum(d not in raw[n] for d in cu) for n in NAMES[1:]})
         rows.append(row)
     out = pd.DataFrame(rows)
     assert out["before_eda_end"].all(), "Có khoảng trống lớn nằm sau 06/12/2023 (đoạn validation/test)"
+    test_start_idx = int(df.index[dates >= pd.Timestamp(min(TEST_START.values()))][0])
     test_gap = gap[dates >= pd.Timestamp(min(TEST_START.values()))].max()
     print(f"Khoảng cách lớn nhất trong đoạn test dài nhất: {int(test_gap)} ngày")
+    norm = abs_dy[gap <= 4].dropna()
+    touched_big3 = {
+        j for idx in gap[gap >= 19].index for j in range(int(idx), min(int(idx) + 23, len(df)))
+    }
+    last_big_idx = int(gap[gap >= 6].index.max())
+    pd.DataFrame([{
+        "normal_n": int(len(norm)),
+        "normal_abs_dy_median": round(float(norm.median()), 5),
+        "normal_abs_dy_mean": round(float(norm.mean()), 5),
+        "normal_abs_dy_p95": round(float(norm.quantile(0.95)), 5),
+        "big3_affected_train_targets": len(touched_big3),
+        "big3_affected_test_targets": sum(j >= test_start_idx for j in touched_big3),
+        "rows_between_last_gap6_and_first_test_window": (test_start_idx - 22) - last_big_idx,
+    }]).to_csv(OUT / "date_gaps_impact_summary.csv", index=False)
     kept = set(dates)
     test0 = pd.Timestamp(min(TEST_START.values()))
     segments = {"eda_train (<=06/12/2023)": (dates.min(), EDA_END),
@@ -84,5 +101,5 @@ if __name__ == "__main__":
     gaps.to_csv(OUT / "date_gaps_detail.csv", index=False)
     test_direction(data).to_csv(OUT / "test_window_direction.csv", index=False)
     sa_tpe_paired_median().to_csv(OUT / "sa_tpe_paired_median.csv", index=False)
-    for f in ["date_gaps_detail", "copper_sessions_dropped_by_segment", "test_window_direction", "sa_tpe_paired_median"]:
+    for f in ["date_gaps_detail", "date_gaps_impact_summary", "copper_sessions_dropped_by_segment", "test_window_direction", "sa_tpe_paired_median"]:
         print(f"\n== {f}\n", pd.read_csv(OUT / f"{f}.csv").to_string(index=False))

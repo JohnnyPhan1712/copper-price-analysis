@@ -141,6 +141,13 @@ def check_paper_assets() -> list[str]:
 
     tex_files = [main_tex]
     main_text = main_tex.read_text(encoding="utf-8")
+    for req_tpl in ("llncs.cls", "splncs04.bst"):
+        if not (paper_dir / req_tpl).is_file():
+            errors.append(f"Missing required Springer LNCS file: paper/{req_tpl}")
+    if r"\documentclass[runningheads]{llncs}" not in main_text:
+        errors.append("paper/main.tex must use \\documentclass[runningheads]{llncs} (instructor template)")
+    if r"\bibliographystyle{splncs04}" not in main_text:
+        errors.append("paper/main.tex must use \\bibliographystyle{splncs04} (instructor template)")
     for match in TEX_INPUT_RE.finditer(main_text):
         rel = match.group(1).strip()
         candidate = paper_dir / (rel if rel.endswith(".tex") else f"{rel}.tex")

@@ -1,0 +1,2 @@
+normal_n,normal_abs_dy_median,normal_abs_dy_mean,normal_abs_dy_p95,big3_affected_train_targets,big3_affected_test_targets,rows_between_last_gap6_and_first_test_window
+2704,0.027,0.04087,0.12143,55,0,340

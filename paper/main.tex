@@ -1,12 +1,12 @@
-\documentclass[conference,a4paper]{IEEEtran}
+\documentclass[runningheads]{llncs}
 
-% --- XeLaTeX Vietnamese Unicode & IEEE Times Typography ---
+% --- XeLaTeX Vietnamese Unicode Typography ---
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \setsansfont{Arial}
 \setmonofont[Scale=0.88]{Consolas}
 
-% Tránh ngắt từ đơn tiếng Việt bằng dấu gạch nối trong bố cục 2 cột
+% Tránh ngắt từ đơn tiếng Việt bằng dấu gạch nối
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \emergencystretch=2em
@@ -18,100 +18,56 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{cite}
+\usepackage{color}
 \usepackage[hidelinks]{hyperref}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
 
-% --- Việt hóa nhãn chuẩn IEEEtran ---
+% --- Việt hóa nhãn chuẩn Springer LNCS ---
 \renewcommand{\figurename}{Hình}
-\renewcommand{\tablename}{BẢNG}
-\renewcommand{\abstractname}{Tóm tắt}
-\renewcommand{\IEEEkeywordsname}{Từ khóa}
-\renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\abstractname}{Tóm tắt.}
+\renewcommand{\keywordname}{\textbf{Từ khóa:}}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\ackname}{Lời cảm ơn.}
+\renewcommand{\discintname}{Tuyên bố xung đột lợi ích.}
+\renewcommand{\andname}{và}
+\renewcommand{\lastandname}{\unskip, và}
 
-% Khắc phục lỗi font Times New Roman thiếu glyph Small Caps cho nguyên âm có dấu tiếng Việt:
-% thay \scshape bằng chữ IN HOA thật cỡ chuẩn IEEE ở tiêu đề mục và tiêu đề bảng
-\makeatletter
-\def\section{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}%
-{0.7ex plus 1ex minus 0ex}{\normalfont\small\centering}}%
-\long\def\@makecaption#1#2{%
-\ifx\@captype\@IEEEtablestring%
-\footnotesize\bgroup\par\centering\@IEEEtabletopskipstrut{\normalfont\footnotesize #1}\\{\normalfont\footnotesize #2}\par\addvspace{0.5\baselineskip}\egroup%
-\@IEEEtablecaptionsepspace
-\else
-\@IEEEfigurecaptionsepspace
-\setbox\@tempboxa\hbox{\normalfont\footnotesize {#1.}\nobreakspace\nobreakspace #2}%
-\ifdim \wd\@tempboxa >\hsize%
-\setbox\@tempboxa\hbox{\normalfont\footnotesize {#1.}\nobreakspace\nobreakspace}%
-\parbox[t]{\hsize}{\normalfont\footnotesize\noindent\unhbox\@tempboxa#2}%
-\else%
-\ifCLASSOPTIONconference \hbox to\hsize{\normalfont\footnotesize\hfil\box\@tempboxa\hfil}%
-\else \hbox to\hsize{\normalfont\footnotesize\box\@tempboxa\hfil}%
-\fi\fi\fi}
-\makeatother
+% Giãn dòng bảng thoáng và cân đối trong khung 12.2 cm của LNCS
+\renewcommand{\arraystretch}{1.15}
 
-% Chỉnh khoảng cách bảng/hình và giãn dòng bảng thoáng chuẩn IEEE
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\intextsep}{6pt plus 2pt minus 2pt}
-\renewcommand{\arraystretch}{1.16}
-
-% Macro tiêu đề cột 2 tầng gọn gàng (không cần gói ngoài)
+% Macro tiêu đề cột 2 tầng gọn gàng
 \newcommand{\thc}[2]{\begin{tabular}{@{}c@{}}\textbf{#1}\\[-1.5pt]\textbf{#2}\end{tabular}}
 \newcommand{\thr}[2]{\begin{tabular}{@{}r@{}}\textbf{#1}\\[-1.5pt]\textbf{#2}\end{tabular}}
 
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 
-% Macro chuẩn của IEEEtran để căn giữa hàng tác giả thứ 2 (khi có 4--5 tác giả)
-\makeatletter
-\newcommand{\linebreakand}{%
-  \end{@IEEEauthorhalign}
-  \hfill\mbox{}\par
-  \mbox{}\hfill\begin{@IEEEauthorhalign}
-}
-\makeatother
-
 \graphicspath{{figures/}}
 
 \begin{document}
 
-\title{ĐÁNH GIÁ SO SÁNH NĂM HƯỚNG TIẾP CẬN\\HỌC SÂU VÀ MÔ HÌNH LAI TRONG DỰ BÁO\\GIÁ ĐỒNG MỘT PHIÊN KẾ TIẾP}
+\title{Đánh giá so sánh năm hướng tiếp cận học sâu và mô hình lai trong dự báo giá đồng một bước kế tiếp}
+\titlerunning{So sánh năm hướng tiếp cận dự báo giá đồng}
 
-\author{
-\IEEEauthorblockN{1\textsuperscript{st} Phan Ngọc Đức Huy}
-\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-Trường ĐH CNTT, ĐHQG-HCM\\
-24520695@gm.uit.edu.vn}
-\and
-\IEEEauthorblockN{2\textsuperscript{nd} Lê Tấn Vĩ}
-\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-Trường ĐH CNTT, ĐHQG-HCM\\
-24521985@gm.uit.edu.vn}
-\and
-\IEEEauthorblockN{3\textsuperscript{rd} Nguyễn Thành Công}
-\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-Trường ĐH CNTT, ĐHQG-HCM\\
-24520233@gm.uit.edu.vn}
-\linebreakand
-\IEEEauthorblockN{4\textsuperscript{th} Viên Đăng Khoa}
-\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-Trường ĐH CNTT, ĐHQG-HCM\\
-24520847@gm.uit.edu.vn}
-\and
-\IEEEauthorblockN{5\textsuperscript{th} Lê Anh Quân}
-\IEEEauthorblockA{\textit{Nhóm 15 -- IS403.R11}\\
-Trường ĐH CNTT, ĐHQG-HCM\\
-24521430@gm.uit.edu.vn}
-}
+\author{Phan Ngọc Đức Huy\inst{1} \and
+Lê Tấn Vĩ\inst{1} \and
+Nguyễn Thành Công\inst{1} \and
+Viên Đăng Khoa\inst{1} \and
+Lê Anh Quân\inst{1}}
+\authorrunning{Nhóm 15 -- IS403.R11}
+
+\institute{Nhóm 15 -- Lớp IS403.R11, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM\\
+\email{\{24520695,24521985,24520233,24520847,24521430\}@gm.uit.edu.vn}}
 
 \maketitle
 
 \begin{abstract}
-Dự báo giá đồng hàng ngày khó do tính không dừng, biến động theo chế độ và đặc tính sát bước ngẫu nhiên. Kế thừa mạng Long Short-Term Memory tối ưu bằng Simulated Annealing (SA-LSTM) của Chen và cộng sự (2023), đồ án xây dựng khung thực nghiệm chống rò rỉ trên 2\,710 quan sát ngày sau khi ghép (13/01/2016--13/11/2026) với chín hàng hóa, sáu bộ đặc trưng (FS01--FS06), bốn mốc chia và ba chiến lược huấn luyện. Năm hướng tiếp cận được đối chiếu thống nhất: SA-LSTM và nhóm nền LSTM, Gated Recurrent Unit (GRU), Ridge; Tree-structured Parzen Estimator (TPE-LSTM); iTransformer; Walk-Forward LSTM; và mô hình lai AutoRegressive Integrated Moving Average--GRU (Hybrid ARIMA--GRU). Dự báo từng ngày được đánh giá bằng sai số tuyệt đối trung bình (MAE), kiểm định Diebold--Mariano và Wilcoxon hiệu chỉnh Holm--Bonferroni so với mốc Naive ($\hat{y}_t = y_{t-1}$). Học thay đổi giá (Residual) cho MAE thấp hơn dự báo mức giá trực tiếp (Direct) ở cả 804 cặp so sánh, thấp hơn 3.8 đến 18.3 lần ($p_{\text{Holm}} \le 2.19 \times 10^{-30}$ ở nhóm 5 seed; hai so sánh Walk-Forward sáu cặp chưa đạt mức 0.05). TPE thắng 26/30 lượt validation Direct nhưng lợi thế không chuyển nhất quán sang tập kiểm thử; ở nhánh Residual, MAE trung bình của SA thấp hơn rất nhỏ (0.00014 USD/lb). Trên 36 cấu hình Residual, không mô hình nào vượt Naive (0.07469 USD/lb) ổn định; trong nhóm holdout 5 seed, iTransformer có MAE trung bình thấp nhất. Các kết quả cần diễn giải trong giới hạn của lịch dữ liệu sau khi ghép, các tập kiểm thử lồng nhau và sự phụ thuộc giữa các lượt chạy.
-\end{abstract}
+Dự báo giá đồng hàng ngày khó do tính không dừng, biến động theo chế độ và đặc tính sát bước ngẫu nhiên. Kế thừa mạng Long Short-Term Memory tối ưu bằng Simulated Annealing (SA-LSTM) của Chen và cộng sự (2023), đồ án xây dựng khung thực nghiệm chống rò rỉ tách tập và chuẩn hóa trên 2\,710 quan sát ngày sau khi ghép (13/01/2016--13/11/2026) với chín hàng hóa, sáu bộ đặc trưng (FS01--FS06), bốn mốc chia và ba chiến lược huấn luyện. Năm hướng tiếp cận được đối chiếu thống nhất: SA-LSTM và nhóm nền LSTM, Gated Recurrent Unit (GRU), Ridge; Tree-structured Parzen Estimator (TPE-LSTM); iTransformer; Walk-Forward LSTM; và mô hình lai AutoRegressive Integrated Moving Average--GRU (Hybrid ARIMA--GRU). Dự báo từng ngày được đánh giá bằng sai số tuyệt đối trung bình (MAE), kiểm định Diebold--Mariano và Wilcoxon hiệu chỉnh Holm--Bonferroni so với mốc Naive ($\hat{y}_t = y_{t-1}$). Học thay đổi giá (Residual) cho MAE thấp hơn dự báo mức giá trực tiếp (Direct) ở cả 804 cặp so sánh, thấp hơn 3.8 đến 18.3 lần ($p_{\text{Holm}} \le 2.19 \times 10^{-30}$ ở nhóm 5 seed; hai so sánh Walk-Forward sáu cặp chưa đạt mức 0.05). TPE thắng 26/30 lượt validation Direct nhưng lợi thế không chuyển nhất quán sang tập kiểm thử; ở nhánh Residual, MAE trung bình của SA thấp hơn rất nhỏ (0.00014 USD/lb). Trên 36 cấu hình Residual, không mô hình nào vượt Naive (0.07469 USD/lb) một cách nhất quán; trong nhóm holdout 5 seed, iTransformer có MAE trung bình thấp nhất. Các kết quả cần diễn giải trong giới hạn của lịch dữ liệu sau khi ghép, các tập kiểm thử lồng nhau và sự phụ thuộc giữa các lượt chạy.
 
-\begin{IEEEkeywords}
-Dự báo giá đồng, học phần dư, học sâu chuỗi thời gian, mô hình lai ARIMA--GRU, kiểm định Diebold--Mariano.
-\end{IEEEkeywords}
+\keywords{Dự báo giá đồng \and Học phần dư \and Học sâu chuỗi thời gian \and Mô hình lai ARIMA--GRU \and Kiểm định Diebold--Mariano.}
+\end{abstract}
 
 \input{sections/01_intro}
 \input{sections/02_related_work}
@@ -120,7 +76,13 @@ Dự báo giá đồng, học phần dư, học sâu chuỗi thời gian, mô h�
 \input{sections/05_results_discussion}
 \input{sections/06_conclusion}
 
-\bibliographystyle{IEEEtran}
+\begin{credits}
+\subsubsection{\ackname} Nghiên cứu được thực hiện trong khuôn khổ đồ án môn Phân tích dữ liệu kinh doanh (IS403.R11) tại Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP.\,HCM. Nhóm tác giả cảm ơn giảng viên hướng dẫn đã góp ý về thiết kế đối chứng và kiểm định thống kê.
+
+\subsubsection{\discintname} Nhóm tác giả không có xung đột lợi ích nào liên quan đến nội dung bài báo này.
+\end{credits}
+
+\bibliographystyle{splncs04}
 \bibliography{references}
 
 \end{document}

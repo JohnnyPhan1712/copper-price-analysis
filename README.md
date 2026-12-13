@@ -22,7 +22,7 @@ copper-price-analysis/
 ├── notebooks/                    # mã nguồn thực nghiệm theo bước CRISP-DM (02..05)
 ├── reports/                      # kết quả thực nghiệm, SOURCES.csv, evaluation/
 ├── tests/                        # kiểm thử (test_walk_forward_lstm.py) và verify_repo.py
-├── paper/                        # sản phẩm nộp: báo cáo LaTeX IEEE 2 cột (tiếng Việt)
+├── paper/                        # sản phẩm nộp: báo cáo LaTeX Springer LNCS (tiếng Việt)
 ├── .claude/skills/               # skill dự án (verify-project, sync-group-repo)
 └── docs/
     ├── agent/                    # tài liệu agent (progress, decisions, methods, plans)
