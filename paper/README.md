@@ -7,7 +7,7 @@ Báo cáo trình bày theo chuẩn bài báo hội nghị **IEEE 2 cột (`IEEEt
 - `sections/01_intro.tex` … `sections/06_conclusion.tex`: nội dung 6 mục của báo cáo.
 - `figures/`: 9 hình chọn lọc từ `reports/eda/`, `reports/evaluation/grouped_comparison/figures/` và `reports/hybrid_arima_gru/`.
 - `references.bib`: 21 tài liệu tham khảo chuẩn BibTeX (`IEEEtran.bst`).
-- `main.pdf`: bản PDF hoàn chỉnh đã biên dịch (13 trang).
+- `main.pdf`: bản PDF hoàn chỉnh đã biên dịch (15 trang, 14 bảng). Số liệu bổ sung theo phản biện (khoảng trống ngày, bootstrap theo cửa sổ, số tham số) lấy từ `reports/evaluation/paper_checks/`.
 
 ## Biên dịch lại trên máy (Windows PowerShell + MiKTeX)
 ```powershell

@@ -1,0 +1,6 @@
+method,K_min,K_max,params_min,params_max,params_median,n_models
+iTransformer,1,5,40625,46769,,
+"GRU (Non-SA, Hybrid)",1,5,22817,23585,,
+Paper SA-LSTM,1,5,77057,77681,,
+"SA-LSTM (PP2, HP khóa)",1,5,8353,148081,83613.0,360.0
+"TPE-LSTM (PP2, HP khóa)",1,5,15445,208449,77213.0,360.0

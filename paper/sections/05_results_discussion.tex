@@ -1,6 +1,6 @@
 \section{KẾT QUẢ THỰC NGHIỆM VÀ THẢO LUẬN}
 
-Toàn bộ dự báo từng ngày của năm phương pháp (bao gồm đầy đủ bộ chạy 5 seed của iTransformer) được gom về một quy trình tính toán chung và đối chiếu khớp với các bảng CSV của từng thành viên trước khi tổng hợp. Để trả lời trực diện từng câu hỏi khoa học mà không trộn lẫn các biến gây nhiễu, kết quả được phân tách thành sáu mạch phân tích độc lập dưới đây.
+Toàn bộ dự báo từng ngày của năm phương pháp (bao gồm đầy đủ bộ chạy 5 seed của iTransformer) được gom về một quy trình tính toán chung và đối chiếu khớp với các bảng CSV của từng thành viên trước khi tổng hợp. Để trả lời trực diện từng câu hỏi khoa học mà không trộn lẫn các biến gây nhiễu, kết quả được trình bày theo bảy mạch: hai điểm nhấn của đồ án là tối ưu siêu tham số TPE-LSTM (Mục V-B) và kiến trúc iTransformer (Mục V-C), đặt sau kết quả nền tảng về mục tiêu học (Mục V-A); Walk-Forward, Hybrid, bộ đặc trưng và mốc chia (Mục V-D đến V-F) đóng vai trò kiểm tra độ bền; Mục V-G bàn về giới hạn của kiểm định gộp.
 
 \subsection{Tác động của mục tiêu học: Direct so với Residual}
 Bảng~\ref{tab:direct_vs_residual} và Hình~\ref{fig:direct_vs_res} cho thấy mức chênh lệch lớn và nhất quán giữa hai cách biểu diễn mục tiêu. Bảng này trả lời hai câu hỏi tách biệt: học thay đổi giá có cho sai số thấp hơn học mức giá không, và mức cải thiện có duy trì qua kiến trúc, bộ biến và cửa sổ kiểm thử không. Ở mọi dòng, Residual có MAE thấp hơn Direct, từ \textbf{3.8 lần} (PP4 WF Expanding, 6 FS tại 90/10, 1 seed) đến \textbf{18.3 lần} (iTransformer, 6 FS $\times$ 6 bối cảnh $\times$ 5 seed). Đồng thời, $R^2$ chuyển từ âm nặng ($-21.39$ đến $-0.80$ trên holdout) lên mức cao ổn định ($0.907$ đến $0.919$, và $0.957$ ở mốc 90/10).
@@ -101,7 +101,95 @@ Ba phát hiện quan trọng được rút ra:
     \item \textit{Cách giải thích khả dĩ (Hình~\ref{fig:search_val_test}):} Ở nhánh Residual, tương quan giữa cải thiện validation và cải thiện test âm ($\rho = -0.302$), chỉ 6/30 lượt TPE tốt hơn đồng thời ở cả validation và test. Điều này gợi ý rằng khi phần dự báo được của $\Delta y_t$ nhỏ so với nhiễu, tinh chỉnh sâu trên validation khó tạo lợi thế ngoài mẫu; nhóm chưa kiểm chứng trực tiếp giả thuyết này.
 \end{enumerate}
 
-\subsection{So sánh năm phương pháp (nhánh Residual) với mốc Naive và đánh giá Walk-Forward}
+Để thay cho phép gộp 180 lượt, Bảng~\ref{tab:bootstrap} tách chênh lệch theo từng cửa sổ test và kèm khoảng tin cậy bootstrap khối. Ở nhánh Residual, dấu của chênh lệch \textbf{đổi theo cửa sổ}: SA có MAE thấp hơn rõ ở 80/20 ($+5.40 \times 10^{-3}$ USD/lb), TPE thấp hơn ở cả ba bối cảnh 90/10 (từ $-0.93$ đến $-2.27 \times 10^{-3}$), còn ở 92.5/7.5 và 95/5 khoảng tin cậy chứa 0. Trung bình sáu dòng đúng bằng chênh lệch gộp $+0.14 \times 10^{-3}$, nghĩa là kết quả ``SA thấp hơn'' ở mức gộp chủ yếu đến từ cửa sổ 80/20. Ở nhánh Direct, khoảng tin cậy rất rộng và dấu cũng đổi theo cửa sổ. Vì vậy, trong thiết kế này không có bộ tối ưu nào tốt hơn nhất quán trên tập kiểm thử.
+
+\begin{table*}[t]
+\centering
+\caption{CHÊNH MAE THEO TỪNG CỬA SỔ TEST ($10^{-3}$ USD/LB) VÀ KHOẢNG TIN CẬY 95\% BOOTSTRAP KHỐI}
+\label{tab:bootstrap}
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc cccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{TPE $-$ SA}} & \multicolumn{4}{c}{\textbf{iTransformer $-$ đối thủ (Residual)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-7}
+\textbf{Bối cảnh (số ngày)} & \textbf{Residual} & \textbf{Direct} & \textbf{SA-LSTM} & \textbf{TPE-LSTM} & \textbf{Hybrid} & \textbf{Naive} \\
+\midrule
+80/20 Exp. (542) & +5.40$^{\ast}$ [+4.51;\,+6.32] & +4.3 [$-$11.4;\,+18.5] & $-$4.20$^{\ast}$ [$-$5.22;\,$-$3.20] & $-$9.60$^{\ast}$ [$-$11.05;\,$-$8.12] & $-$5.10$^{\ast}$ [$-$6.12;\,$-$4.09] & +1.65$^{\ast}$ [+1.04;\,+2.26] \\
+90/10 Exp. (271) & $-$2.27$^{\ast}$ [$-$3.18;\,$-$1.32] & $-$17.4$^{\ast}$ [$-$29.2;\,$-$5.8] & $-$3.06$^{\ast}$ [$-$4.35;\,$-$1.78] & $-$0.79 [$-$1.82;\,+0.29] & +0.29 [$-$0.89;\,+1.52] & +3.80$^{\ast}$ [+2.72;\,+4.88] \\
+90/10 Rolling (271) & $-$1.06$^{\ast}$ [$-$1.61;\,$-$0.52] & $-$136.9$^{\ast}$ [$-$159.3;\,$-$113.6] & $-$0.25 [$-$3.51;\,+3.28] & +0.81 [$-$2.49;\,+4.38] & $-$17.53$^{\ast}$ [$-$23.42;\,$-$10.98] & +7.48$^{\ast}$ [+5.14;\,+10.04] \\
+90/10 Recency (271) & $-$0.93$^{\ast}$ [$-$1.46;\,$-$0.37] & +17.6$^{\ast}$ [+0.9;\,+34.6] & $-$6.37$^{\ast}$ [$-$7.98;\,$-$4.69] & $-$5.44$^{\ast}$ [$-$6.95;\,$-$3.85] & $-$2.90$^{\ast}$ [$-$3.91;\,$-$1.86] & +1.86$^{\ast}$ [+1.15;\,+2.55] \\
+92.5/7.5 Exp. (204) & $-$0.44 [$-$0.98;\,+0.19] & +22.0 [$-$4.0;\,+44.3] & $-$1.61$^{\ast}$ [$-$2.17;\,$-$1.02] & $-$1.17$^{\ast}$ [$-$1.78;\,$-$0.55] & $-$1.80$^{\ast}$ [$-$3.15;\,$-$0.52] & +1.34$^{\ast}$ [+0.52;\,+2.11] \\
+95/5 Exp. (136) & +0.16 [$-$0.28;\,+0.61] & $-$7.5 [$-$21.6;\,+6.1] & $-$0.27 [$-$1.01;\,+0.46] & $-$0.42 [$-$1.49;\,+0.62] & $-$1.13 [$-$3.04;\,+0.61] & +1.53$^{\ast}$ [+0.44;\,+2.59] \\
+\bottomrule
+\end{tabular*}
+% Nguồn: reports/evaluation/paper_checks/bootstrap_diff_ci.csv (script bootstrap_windows.py)
+\vspace{2pt}\par\noindent\parbox{\textwidth}{\scriptsize Mỗi ô: trung bình theo ngày của $d_t = |e_{A,t}| - |e_{B,t}|$, trong đó $|e_t|$ là sai số tuyệt đối trung bình 6 FS $\times$ 5 seed; âm nghĩa là phương pháp đứng trước có MAE thấp hơn. Khoảng 95\% từ bootstrap khối vòng (khối 10 phiên, 10\,000 lần lặp), giữ tự tương quan ngắn hạn của $d_t$ nhưng không tính bất định theo seed. $^{\ast}$Khoảng không chứa 0. Exp.: Expanding. Các cửa sổ lồng nhau nên sáu dòng không độc lập; không hiệu chỉnh đa so sánh.}
+\end{table*}
+
+\subsection{Kiến trúc mới: iTransformer có tạo lợi thế không?}
+iTransformer (Mục IV-C) là kiến trúc duy nhất học trực tiếp tương tác giữa các chuỗi hàng hóa bằng attention. Câu hỏi đặt ra là kiến trúc này có cho sai số thấp hơn các mô hình hồi tiếp trong cùng điều kiện hay không, và lợi thế (nếu có) có đến từ cơ chế liên biến hay không.
+
+\textit{Kết quả tổng hợp.} Trên 36 cấu hình holdout chung (mỗi cấu hình lấy trung bình 5 seed), iTransformer có MAE trung bình thấp nhất trong bốn phương pháp 5 seed (0.07763, $+3.94\%$ so với Naive), trước SA-LSTM (0.08026), TPE-LSTM (0.08040) và Hybrid ARIMA--GRU (0.08233) (Bảng~\ref{tab:methods_36cfg}). Tuy nhiên, chỉ 2/36 cấu hình của iTransformer có MAE thấp hơn Naive (trên 360 lượt Residual ở 12 bối cảnh mở rộng: 62/300 lượt ở FS01--FS05 và 16/60 lượt ở FS06).
+
+\textit{Điều kiện so sánh chưa hoàn toàn tương đương.} Bốn phương pháp dùng chung dữ liệu, sáu bối cảnh và năm seed, nhưng khác nhau về quy trình chọn mô hình và kích thước: iTransformer dùng cấu hình cố định, không tìm siêu tham số, với 40\,625--46\,769 tham số ($K = 1$--5); SA-LSTM và TPE-LSTM được tìm siêu tham số 16 lượt, sau khi khóa có 8\,353--148\,081 và 15\,445--208\,449 tham số (trung vị 83\,613 và 77\,213); GRU của Hybrid có 22\,817--23\,585 tham số. Do đó kết quả dưới đây không đủ để suy ra ưu thế chung của kiến trúc Transformer.
+% Nguồn số tham số: reports/evaluation/paper_checks/model_params.csv (tính theo công thức Keras từ code kiến trúc)
+
+\textit{Theo từng cửa sổ test.} Bảng~\ref{tab:it_windows} và Bảng~\ref{tab:bootstrap} cho thấy iTransformer có MAE thấp nhất nhóm 5 seed ở 4/6 cửa sổ; Hybrid thấp nhất ở 90/10 Expanding, TPE-LSTM ở 90/10 Rolling. Khoảng tin cậy bootstrap của chênh lệch iTransformer $-$ SA-LSTM nằm hẳn dưới 0 ở 4/6 cửa sổ, với TPE-LSTM ở 3/6 và với Hybrid ở 4/6; ở 95/5 (136 ngày) cả ba khoảng đều chứa 0. Ngược lại, chênh lệch iTransformer $-$ Naive dương ở cả sáu cửa sổ và khoảng tin cậy không chứa 0: iTransformer chưa vượt Naive ở cửa sổ nào khi tính trung bình 6 FS.
+
+\textit{Theo số biến đầu vào.} Ở cả sáu cửa sổ, iTransformer với \texttt{FS01} (một token, attention liên biến rút gọn) có MAE thấp hơn trung bình của năm bộ nhiều biến (Bảng~\ref{tab:it_windows}); hai cấu hình duy nhất thấp hơn Naive cũng là \texttt{FS01} ở 90/10 Rolling (0.07706) và Recency (0.07707), sát mức Naive 0.07708. Chỉ một số bộ nhiều biến cụ thể có lúc tốt hơn \texttt{FS01}, ví dụ \texttt{FS06} (0.07738) và \texttt{FS04} (0.07797) so với \texttt{FS01} (0.07853) tại 90/10 Expanding (Bảng~\ref{tab:fs_90_10}). Trong thiết kế này, việc thêm biến và attention liên biến không làm giảm sai số một cách nhất quán; lợi thế của iTransformer so với các mô hình 5 seed khác vì vậy có thể đến từ phần chiếu thời gian và đầu dự báo hơn là từ tương tác liên thị trường. Nhóm chưa có thí nghiệm loại bỏ thành phần (ablation) để kiểm chứng điều này.
+
+\textit{Kiểm định gộp.} Bảng~\ref{tab:holm} gộp theo cấu hình (trung bình 5 seed) và hiệu chỉnh Holm cho 7 đối thủ. Ở $n = 24$ (4 bộ có Copper), iTransformer Residual có $p_{\text{Holm}} < 0.05$ trước cả 4 nhánh Direct, vừa qua ngưỡng trước SA-LSTM Residual ($p = 0.01641 < 0.01667$, $p_{\text{Holm}} = 0.0492$), nhưng chưa đủ bằng chứng trước Hybrid ($p_{\text{Holm}} = 0.1902$) hay TPE-LSTM ($p_{\text{Holm}} = 0.2897$). Gộp đủ 6 bộ ($n = 36$) thì $p_{\text{Holm}} \le 0.0160$ với cả ba đối thủ Residual, chủ yếu vì Hybrid và TPE-LSTM có MAE cao trên \texttt{FS03}/\texttt{FS05}. Kết luận đổi theo cách gộp và các cấu hình dùng chung ngày test, nên những $p$ này không phải bằng chứng duy nhất về ưu thế tổng quát (Mục V-G).
+
+\begin{table*}[t]
+\centering
+\caption{MAE NHÁNH RESIDUAL (USD/LB, TB 6 FS $\times$ 5 SEED) CỦA iTRANSFORMER VÀ CÁC MÔ HÌNH 5 SEED THEO TỪNG CỬA SỔ TEST}
+\label{tab:it_windows}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c r rrrr rr}
+\toprule
+& & & \multicolumn{4}{c}{\textbf{Trung bình 6 FS}} & \multicolumn{2}{c}{\textbf{iTransformer theo số biến}} \\
+\cmidrule(lr){4-7} \cmidrule(lr){8-9}
+\textbf{Bối cảnh} & \textbf{Số ngày} & \textbf{Naive} & \textbf{iTransformer} & \textbf{SA-LSTM} & \textbf{TPE-LSTM} & \textbf{Hybrid} & \thr{FS01}{($K=1$)} & \thr{TB FS02--FS06}{($K=3$--$5$)} \\
+\midrule
+80/20 Expanding    & 542 & 0.06900 & \textbf{0.07066} & 0.07486 & 0.08026 & 0.07576 & 0.06981 & 0.07082 \\
+90/10 Expanding    & 271 & 0.07708 & 0.08088 & 0.08393 & 0.08167 & \textbf{0.08058} & 0.07853 & 0.08135 \\
+90/10 Rolling 756  & 271 & 0.07708 & 0.08456 & 0.08481 & \textbf{0.08375} & 0.10209 & 0.07706 & 0.08605 \\
+90/10 Recency      & 271 & 0.07708 & \textbf{0.07894} & 0.08531 & 0.08438 & 0.08184 & 0.07707 & 0.07931 \\
+92.5/7.5 Expanding & 204 & 0.07512 & \textbf{0.07645} & 0.07806 & 0.07762 & 0.07825 & 0.07573 & 0.07660 \\
+95/5 Expanding     & 136 & 0.07280 & \textbf{0.07433} & 0.07459 & 0.07475 & 0.07546 & 0.07372 & 0.07445 \\
+\bottomrule
+\end{tabular*}
+% Nguồn: reports/evaluation/paper_checks/window_mae_by_method.csv (script bootstrap_windows.py)
+\vspace{2pt}\par\noindent\parbox{\textwidth}{\scriptsize In đậm: MAE thấp nhất trong bốn mô hình 5 seed ở mỗi cửa sổ. Hai cột cuối tách iTransformer theo bộ đặc trưng: \texttt{FS01} chỉ có một token (attention liên biến rút gọn), còn FS02--FS06 có 3--5 token.}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{KIỂM ĐỊNH WILCOXON GHÉP CẶP CỦA iTRANSFORMER RESIDUAL SO VỚI 7 ĐỐI THỦ (HIỆU CHỈNH HOLM--BONFERRONI)}
+\label{tab:holm}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l c rrr rr c}
+\toprule
+\textbf{Đối thủ} & \textbf{Mục tiêu} & \textbf{Hạng} & \thr{MAE Đối thủ}{($n = 24$)} & \thr{$p$ gốc}{($n = 24$)} & \thr{Ngưỡng}{Holm} & \thr{$p_{\text{Holm}}$}{($n = 24$)} & \thr{$p_{\text{Holm}}$}{($n = 36$)} & \thc{Kết luận}{($n = 24$ / $36$)} \\
+\midrule
+GRU (PP5)         & Direct   & 1 & 0.31090 & $1.19 \times 10^{-7}$ & 0.00714 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
+iTransformer      & Direct   & 2 & 1.38875 & $1.19 \times 10^{-7}$ & 0.00833 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
+SA-LSTM           & Direct   & 3 & 0.51555 & $1.19 \times 10^{-7}$ & 0.01000 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
+TPE-LSTM          & Direct   & 4 & 0.45705 & $1.19 \times 10^{-7}$ & 0.01250 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
+\midrule
+SA-LSTM           & Residual & 5 & 0.08171 & 0.01641               & 0.01667 & \textbf{0.0492}       & \textbf{0.0160}        & Thắng sát nút / Thắng \\
+Hybrid ARIMA--GRU & Residual & 6 & 0.07864 & 0.09510               & 0.02500 & 0.1902                & \textbf{0.0038}        & Chưa rõ / Thắng \\
+TPE-LSTM          & Residual & 7 & 0.07874 & 0.28967               & 0.05000 & 0.2897                & \textbf{0.0059}        & Chưa rõ / Thắng \\
+\bottomrule
+\end{tabular*}
+% Nguồn: reports/evaluation/grouped_comparison/tables/g6_holm_seven_tests.csv
+\vspace{2pt}\par\noindent\parbox{\textwidth}{\scriptsize MAE trung bình của iTransformer Residual làm chuẩn là $0.07801$ ($n=24$, 4 FS có Copper: FS01, FS02, FS04, FS06) và $0.07763$ ($n=36$, đủ 6 FS). Đơn vị ghép cặp là cấu hình (trung bình 5 seed); mỗi cột $p_{\text{Holm}}$ hiệu chỉnh trong họ 7 kiểm định của cột đó. ``Thắng'': MAE thấp hơn và $p_{\text{Holm}} < 0.05$; ``Chưa rõ'': $p_{\text{Holm}} \ge 0.05$.}
+\end{table*}
+
+
+\subsection{So với mốc Naive và các phương pháp bổ trợ (Walk-Forward, Hybrid)}
 Bảng~\ref{tab:methods_36cfg} tổng hợp hiệu năng nhánh Residual của toàn bộ các phương pháp holdout trên 36 cấu hình chung (6 FS $\times$ 6 bối cảnh), còn Hình~\ref{fig:methods_naive} trực quan hóa độ chênh MAE (\%) so với mốc Naive qua cả bốn tỷ lệ chia.
 
 \begin{table*}[t]
@@ -127,7 +215,7 @@ Hybrid ARIMA--GRU (PP5)    & 5  & 0.08233 & $+10.23\%$& 0.10950 & 1.370 & 0.9073
 \bottomrule
 \end{tabular*}
 % Nguồn: reports/evaluation/grouped_comparison/tables/g3_methods_residual_36cfg.csv
-\vspace{2pt}\par\noindent\parbox{\textwidth}{\scriptsize Lưu ý: Tách nhóm 1 seed (PP1 Non-SA) với nhóm chạy đủ 5 seed (PP2, PP3, PP5) để tránh so sánh khập khiễng.}
+\vspace{2pt}\par\noindent\parbox{\textwidth}{\scriptsize Mỗi cấu hình (FS $\times$ bối cảnh) lấy trung bình các seed, rồi mọi chỉ số lấy trung bình 36 cấu hình. ``Chênh vs Naive'' $= (\text{MAE}/\text{MAE}_{\text{Naive}} - 1) \times 100\%$. ``Thắng Naive'': số cấu hình có MAE thấp hơn Naive trên cùng đoạn test, chỉ so mức sai số, không xét ý nghĩa thống kê. Tách nhóm 1 seed (PP1 Non-SA) với nhóm 5 seed (PP2, PP3, PP5) để tránh so sánh khập khiễng.}
 \end{table*}
 
 \begin{figure*}[t]
@@ -137,7 +225,7 @@ Hybrid ARIMA--GRU (PP5)    & 5  & 0.08233 & $+10.23\%$& 0.10950 & 1.370 & 0.9073
 \label{fig:methods_naive}
 \end{figure*}
 
-\textbf{Không có mô hình nào vượt qua mốc Naive một cách ổn định} trên 36 cấu hình holdout chung. Trên trung bình 36 cấu hình, Naive đạt MAE thấp nhất (0.07469 USD/lb, RMSE 0.10102, MAPE 1.243\%, $R^2$ 0.9194). Hai mô hình nền đơn giản LSTM và GRU Residual (PP1) sát Naive nhất (+0.59\% và +1.01\%), nhưng chỉ chạy trên 1 seed (seed 42) nên không được xếp hạng trực tiếp cao hơn nhóm 5 seed. Trong bốn phương pháp chạy đủ 5 seed trên holdout, \textbf{iTransformer (PP3)} có MAE trung bình thấp nhất (0.07763, $+3.94\%$; trung bình 36 cấu hình chung, mỗi cấu hình lấy trung bình 5 seed), trước SA-LSTM (0.08026), TPE-LSTM (0.08040) và Hybrid ARIMA--GRU (0.08233). Ưu thế này không đồng đều theo cấu hình: tại 90/10 Expanding, MAE của iTransformer thấp nhất ở \texttt{FS06} (0.07738) và cao nhất ở \texttt{FS02} (0.08867), còn \texttt{FS01} một token (0.07853) cao hơn \texttt{FS04} (0.07797) và \texttt{FS06} (Bảng~\ref{tab:fs_90_10}); với 271 phiên của một mốc, chênh lệch này chưa đủ để kết luận attention liên biến đem lại lợi ích chung. Các phương pháp cũng khác nhau về số tham số và quy trình chọn mô hình. PP3 chỉ có 2/36 cấu hình thấp hơn Naive (trên 360 lượt Residual ở 12 bối cảnh mở rộng: 62/300 lượt ở FS01--FS05 và 16/60 lượt ở FS06). DA của mọi phương pháp nằm trong 48.1\%--50.8\%, trong khi tỷ lệ phiên tăng giá ở các tập test là 52.5\%--54.4\%; mô hình luôn dự báo ``tăng'' sẽ đạt DA cao hơn. DA gần 50\% cho thấy các mô hình chưa nắm được hướng biến động, nhưng tự nó không chứng minh giá đồng là bước ngẫu nhiên.
+\textbf{Không có mô hình nào vượt qua mốc Naive một cách ổn định} trên 36 cấu hình holdout chung. Trên trung bình 36 cấu hình, Naive đạt MAE thấp nhất (0.07469 USD/lb, RMSE 0.10102, MAPE 1.243\%, $R^2$ 0.9194). Hai mô hình nền đơn giản LSTM và GRU Residual (PP1) sát Naive nhất (+0.59\% và +1.01\%), nhưng chỉ chạy trên 1 seed (seed 42) nên không được xếp hạng trực tiếp cao hơn nhóm 5 seed. Trong nhóm 5 seed, iTransformer có MAE trung bình thấp nhất nhưng cũng chỉ có 2/36 cấu hình thấp hơn Naive (phân tích chi tiết ở Mục V-C). DA của mọi phương pháp nằm trong 48.1\%--50.8\%, trong khi tỷ lệ phiên tăng giá ở các tập test là 52.5\%--54.4\%; mô hình luôn dự báo ``tăng'' sẽ đạt DA cao hơn. DA gần 50\% cho thấy các mô hình chưa nắm được hướng biến động, nhưng tự nó không chứng minh giá đồng là bước ngẫu nhiên.
 
 Để kiểm tra xem huấn luyện lại định kỳ có giúp vượt Naive hay không, Bảng~\ref{tab:walkforward} tổng hợp kết quả 5 seed của ba nhánh \textbf{Walk-Forward} (PP1, PP4 và PP5). Kết quả cho thấy cùng một xu hướng:
 \begin{itemize}
@@ -274,32 +362,8 @@ Hybrid ARIMA--GRU (5 seed) & 0.07576 & 0.08058 & 0.07825 & 0.07546 & & \textbf{0
     \item \textit{Expanding có MAE thấp hơn Rolling 756 và Recency-Weighted ở phần lớn mô hình:} Trên cùng 271 phiên của mốc 90/10, \textbf{Expanding} cho MAE thấp nhất ở 6/7 mô hình (duy nhất iTransformer đạt 0.07894 ở Recency so với 0.08088 ở Expanding). Ngược lại, \textbf{Rolling 756} đẩy mạnh sai số của Hybrid ARIMA--GRU (0.10209, tăng $+32.5\%$ so với Naive, riêng \texttt{FS03} tăng $+101.2\%$) và Ridge (0.09389). Một cách giải thích khả dĩ là cắt lịch sử còn 3 năm làm giảm cỡ mẫu cho các mô hình nhiều tham số khi phần dư có tỷ lệ tín hiệu/nhiễu thấp; nhóm chưa kiểm chứng trực tiếp.
 \end{itemize}
 
-\subsection{Vai trò của hiệu chỉnh Holm và hạn chế khi gộp 24 cấu hình}
-Hai câu hỏi phương pháp luận quan trọng được đặt ra: (i) \textit{vì sao phải áp dụng hiệu chỉnh Holm--Bonferroni thay vì dùng thẳng $p < 0.05$}, và (ii) \textit{việc gộp 24 cấu hình để chạy kiểm định Wilcoxon có hạn chế gì}. Bảng~\ref{tab:holm} và Hình~\ref{fig:holm} minh họa trực tiếp câu trả lời trên bài toán so sánh iTransformer Residual với 7 mô hình đối thủ (4 nhánh Direct và 3 nhánh Residual chạy 5 seed).
-
-\begin{table*}[t]
-\centering
-\caption{KIỂM ĐỊNH WILCOXON GHÉP CẶP CỦA iTRANSFORMER RESIDUAL SO VỚI 7 ĐỐI THỦ (HIỆU CHỈNH HOLM--BONFERRONI)}
-\label{tab:holm}
-\scriptsize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l c rrr rr c}
-\toprule
-\textbf{Đối thủ} & \textbf{Mục tiêu} & \textbf{Hạng} & \thr{MAE Đối thủ}{($n = 24$)} & \thr{$p$ gốc}{($n = 24$)} & \thr{Ngưỡng}{Holm} & \thr{$p_{\text{Holm}}$}{($n = 24$)} & \thr{$p_{\text{Holm}}$}{($n = 36$)} & \thc{Kết luận}{($n = 24$ / $36$)} \\
-\midrule
-GRU (PP5)         & Direct   & 1 & 0.31090 & $1.19 \times 10^{-7}$ & 0.00714 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
-iTransformer      & Direct   & 2 & 1.38875 & $1.19 \times 10^{-7}$ & 0.00833 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
-SA-LSTM           & Direct   & 3 & 0.51555 & $1.19 \times 10^{-7}$ & 0.01000 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
-TPE-LSTM          & Direct   & 4 & 0.45705 & $1.19 \times 10^{-7}$ & 0.01250 & $8.34 \times 10^{-7}$ & $2.04 \times 10^{-10}$ & Thắng / Thắng \\
-\midrule
-SA-LSTM           & Residual & 5 & 0.08171 & 0.01641               & 0.01667 & \textbf{0.0492}       & \textbf{0.0160}        & Thắng sát nút / Thắng \\
-Hybrid ARIMA--GRU & Residual & 6 & 0.07864 & 0.09510               & 0.02500 & 0.1902                & \textbf{0.0038}        & Chưa rõ / Thắng \\
-TPE-LSTM          & Residual & 7 & 0.07874 & 0.28967               & 0.05000 & 0.2897                & \textbf{0.0059}        & Chưa rõ / Thắng \\
-\bottomrule
-\end{tabular*}
-% Nguồn: reports/evaluation/grouped_comparison/tables/g6_holm_seven_tests.csv
-\vspace{2pt}\par\noindent\parbox{\textwidth}{\scriptsize MAE trung bình của iTransformer Residual làm chuẩn là $0.07801$ ($n=24$, 4 FS có Copper: FS01, FS02, FS04, FS06) và $0.07763$ ($n=36$, đủ 6 FS). Đơn vị ghép cặp là cấu hình (trung bình 5 seed); mỗi cột $p_{\text{Holm}}$ hiệu chỉnh trong họ 7 kiểm định của cột đó. ``Thắng'': MAE thấp hơn và $p_{\text{Holm}} < 0.05$; ``Chưa rõ'': $p_{\text{Holm}} \ge 0.05$.}
-\end{table*}
+\subsection{Vai trò của hiệu chỉnh Holm và hạn chế của kiểm định gộp}
+Hai câu hỏi phương pháp luận quan trọng được đặt ra: (i) \textit{vì sao phải áp dụng hiệu chỉnh Holm--Bonferroni thay vì dùng thẳng $p < 0.05$}, và (ii) \textit{việc gộp 24 cấu hình để chạy kiểm định Wilcoxon có hạn chế gì}. Hình~\ref{fig:holm} minh họa câu trả lời trên phép so sánh iTransformer Residual với 7 đối thủ ở Bảng~\ref{tab:holm} (Mục V-C).
 
 \begin{figure}[t]
 \centering
@@ -308,7 +372,7 @@ TPE-LSTM          & Residual & 7 & 0.07874 & 0.28967               & 0.05000 & 0
 \label{fig:holm}
 \end{figure}
 
-Thứ nhất, nếu bảy kiểm định độc lập và cả bảy giả thuyết không đều đúng, xác suất có ít nhất một sai lầm loại I khi không hiệu chỉnh là $1 - (1 - 0.05)^7 \approx 30.2\%$. Các kiểm định ở đây dùng chung dữ liệu nên con số này chỉ có tính minh họa. Hiệu chỉnh Holm--Bonferroni~\cite{holm1979holm} kiểm soát chặt tỷ lệ sai lầm toàn cục bằng bậc thang ngưỡng $\alpha/(m - k + 1)$ (nghiêm ngặt ở $0.00714$ cho hạng 1 và nới dần đến $0.0500$ cho hạng 7) nhưng ít bảo thủ hơn Bonferroni thuần túy ($\alpha / 7 = 0.00714$ cho mọi hạng). Ở $n = 24$ (4 bộ đặc trưng có Copper), iTransformer Residual có MAE thấp hơn và $p_{\text{Holm}} < 0.05$ trước cả 4 nhánh Direct, vừa qua ngưỡng Holm trước SA-LSTM Residual ($p = 0.01641 < 0.01667$, $p_{\text{Holm}} = 0.0492$), và chưa đủ bằng chứng trước Hybrid ($p_{\text{Holm}} = 0.1902$) hay TPE-LSTM ($p_{\text{Holm}} = 0.2897$). Nếu gộp cả 6 bộ đặc trưng ($n = 36$), $p_{\text{Holm}} \le 0.0160$ với cả ba đối thủ Residual, chủ yếu vì Hybrid và TPE-LSTM có MAE cao trên \texttt{FS03}/\texttt{FS05}. Kết luận đổi theo cách gộp, nên các $p$ này không đủ làm bằng chứng duy nhất về ưu thế tổng quát của iTransformer.
+Thứ nhất, nếu bảy kiểm định độc lập và cả bảy giả thuyết không đều đúng, xác suất có ít nhất một sai lầm loại I khi không hiệu chỉnh là $1 - (1 - 0.05)^7 \approx 30.2\%$. Các kiểm định ở đây dùng chung dữ liệu nên con số này chỉ có tính minh họa. Hiệu chỉnh Holm--Bonferroni~\cite{holm1979holm} kiểm soát chặt tỷ lệ sai lầm toàn cục bằng bậc thang ngưỡng $\alpha/(m - k + 1)$ (nghiêm ngặt ở $0.00714$ cho hạng 1 và nới dần đến $0.0500$ cho hạng 7) nhưng ít bảo thủ hơn Bonferroni thuần túy ($\alpha / 7 = 0.00714$ cho mọi hạng). Ở Bảng~\ref{tab:holm}, bậc thang này cho thấy cùng một bộ dữ liệu có thể dẫn tới kết luận khác nhau tùy số bộ đặc trưng được gộp (Mục V-C).
 
 Thứ hai, việc gộp 24 hay 36 cấu hình vào một phép Wilcoxon duy nhất tồn tại \textbf{hai hạn chế thống kê quan trọng}:
 \begin{enumerate}
